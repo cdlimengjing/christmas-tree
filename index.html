@@ -54,7 +54,19 @@
     filter:drop-shadow(0 0 3px rgba(255,226,170,.9)) drop-shadow(0 0 14px rgba(255,170,90,.48));
     clip-path:inset(0 100% 0 0);opacity:0;pointer-events:none;user-select:none;
   }
+  #greet[data-tree-style="crystal"]{
+    background:linear-gradient(180deg,#ffffff 0%,#dcf6ff 42%,#7ed4ff 78%,#6c98f0 100%);
+    -webkit-background-clip:text;background-clip:text;
+    filter:drop-shadow(0 0 4px rgba(210,246,255,.95)) drop-shadow(0 0 16px rgba(96,204,255,.55));
+  }
+  #greet[data-tree-style="sakura"]{
+    background:linear-gradient(180deg,#fffcfe 0%,#ffe0ef 42%,#f5a4cb 78%,#d48ce8 100%);
+    -webkit-background-clip:text;background-clip:text;
+    filter:drop-shadow(0 0 4px rgba(255,222,240,.92)) drop-shadow(0 0 16px rgba(245,135,195,.55));
+  }
   #greet.show{animation:writeGreet 2.9s cubic-bezier(.42,.04,.28,1) forwards, glowGreet 3.2s ease-in-out 2.9s infinite alternate}
+  #greet[data-tree-style="crystal"].show{animation:writeGreet 2.9s cubic-bezier(.42,.04,.28,1) forwards, glowGreetCrystal 3.2s ease-in-out 2.9s infinite alternate}
+  #greet[data-tree-style="sakura"].show{animation:writeGreet 2.9s cubic-bezier(.42,.04,.28,1) forwards, glowGreetSakura 3.2s ease-in-out 2.9s infinite alternate}
   @keyframes writeGreet{
     0%{clip-path:inset(0 100% 0 0);opacity:0}
     8%{opacity:1}
@@ -64,6 +76,14 @@
   @keyframes glowGreet{
     from{filter:drop-shadow(0 0 3px rgba(255,226,170,.85)) drop-shadow(0 0 12px rgba(255,170,90,.45))}
     to{filter:drop-shadow(0 0 6px rgba(255,238,195,1)) drop-shadow(0 0 22px rgba(255,175,95,.75))}
+  }
+  @keyframes glowGreetCrystal{
+    from{filter:drop-shadow(0 0 3px rgba(210,246,255,.88)) drop-shadow(0 0 12px rgba(96,204,255,.48))}
+    to{filter:drop-shadow(0 0 7px rgba(240,252,255,1)) drop-shadow(0 0 24px rgba(120,218,255,.82))}
+  }
+  @keyframes glowGreetSakura{
+    from{filter:drop-shadow(0 0 3px rgba(255,222,240,.88)) drop-shadow(0 0 12px rgba(245,135,195,.48))}
+    to{filter:drop-shadow(0 0 7px rgba(255,240,248,1)) drop-shadow(0 0 24px rgba(248,150,210,.82))}
   }
 
   /* ==================== Stage 2: 60fps Luxury Christmas Envelope & 3D Card Stage ==================== */
@@ -176,12 +196,23 @@
     background:linear-gradient(90deg,transparent,rgba(245,208,138,.65),transparent);
   }
 
-  /* Festive vintage Christmas postcard preview */
+  /* Festive vintage Christmas postcard preview (dynamically themed for 3 card suites!) */
   .paper-mini{
-    position:relative;z-index:2;flex:none;width:100%;border-radius:11px;padding:7px;margin-bottom:10px;
+    position:relative;z-index:2;flex:none;width:100%;border-radius:11px;padding:6px;margin-bottom:9px;
     background:
       repeating-linear-gradient(135deg, #b82132 0 10px, #f5ead9 10px 18px, #1e6248 18px 28px, #f5ead9 28px 36px);
     box-shadow:0 12px 30px rgba(0,0,0,.52), 0 0 24px rgba(205,65,70,.16);
+    transition:background .3s ease, box-shadow .3s ease;
+  }
+  .paper-mini[data-card-style="nordic"]{
+    background:
+      repeating-linear-gradient(135deg, #163056 0 11px, #dce8f6 11px 18px, #c4a464 18px 25px, #dce8f6 25px 34px);
+    box-shadow:0 12px 30px rgba(0,0,0,.55), 0 0 26px rgba(105,175,245,.22);
+  }
+  .paper-mini[data-card-style="oriental"]{
+    background:
+      repeating-linear-gradient(135deg, #8b1e20 0 12px, #e8c77a 12px 18px, #215744 18px 26px, #e8c77a 26px 32px);
+    box-shadow:0 12px 30px rgba(0,0,0,.55), 0 0 26px rgba(215,155,70,.22);
   }
   .paper-inner{
     position:relative;border-radius:7px;
@@ -189,33 +220,70 @@
       radial-gradient(circle at 88% 16%, rgba(255,228,175,.38), transparent 40%),
       linear-gradient(165deg,#fbf5ea 0%,#f2e6d3 100%);
     border:1px solid rgba(188,150,96,.42);
-    padding:10px 13px 8px;
+    padding:8px 12px 7px;
     color:var(--ink);font-family:'Long Cang','Ma Shan Zheng','KaiTi',cursive;
     box-shadow:inset 0 0 0 3px rgba(255,252,245,.55);
+    transition:background .3s ease, border-color .3s ease;
+  }
+  .paper-mini[data-card-style="nordic"] .paper-inner{
+    background:
+      radial-gradient(circle at 88% 16%, rgba(180,220,255,.32), transparent 45%),
+      linear-gradient(165deg,#f6f8fb 0%,#e8eef5 100%);
+    border-color:rgba(128,156,192,.48);
+  }
+  .paper-mini[data-card-style="oriental"] .paper-inner{
+    background:
+      radial-gradient(circle at 86% 18%, rgba(246,204,118,.34), transparent 45%),
+      linear-gradient(165deg,#f9f2e2 0%,#eee1c4 100%);
+    border-color:rgba(186,142,68,.55);
   }
   .post-stamp{
-    position:absolute;right:10px;top:7px;
+    position:absolute;right:9px;top:6px;
     border:1px dashed rgba(176,42,50,.48);border-radius:3px;
     padding:2px 5px;background:rgba(182,36,46,.07);
-    font-family:'Noto Serif SC',serif;font-size:8.5px;line-height:1.15;text-align:center;
-    color:rgba(155,32,42,.75);letter-spacing:.05em;pointer-events:none;
+    font-family:'Noto Serif SC',serif;font-size:8px;line-height:1.15;text-align:center;
+    color:rgba(155,32,42,.78);letter-spacing:.05em;pointer-events:none;
+    transition:all .25s ease;
+  }
+  .paper-mini[data-card-style="nordic"] .post-stamp{
+    border-color:rgba(46,94,158,.52);background:rgba(42,88,150,.08);color:rgba(32,68,120,.84);
+  }
+  .paper-mini[data-card-style="oriental"] .post-stamp{
+    border:1px solid rgba(172,36,36,.58);background:rgba(176,34,34,.08);color:rgba(162,28,28,.86);
   }
   .mini-to{
-    font-size:14.5px;color:#352c25;line-height:1.3;margin-bottom:4px;padding-right:48px;
+    font-size:14px;color:#352c25;line-height:1.28;margin-bottom:3px;padding-right:52px;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
+  .paper-mini[data-card-style="nordic"] .mini-to,
+  .paper-mini[data-card-style="nordic"] .mini-body{color:#1f2e46}
+  .paper-mini[data-card-style="oriental"] .mini-to,
+  .paper-mini[data-card-style="oriental"] .mini-body{color:#35221e}
   .mini-body{
-    font-size:12.8px;line-height:1.42;color:#473d33;white-space:pre-wrap;word-break:break-word;
-    min-height:60px;max-height:132px;overflow:hidden;
+    font-size:11.6px;line-height:1.32;color:#473d33;white-space:pre-wrap;word-break:break-word;
+    min-height:46px;max-height:112px;overflow:hidden;
   }
-  .mini-foot{display:flex;justify-content:flex-end;align-items:baseline;gap:8px;margin-top:4px;padding-right:32px}
-  .mini-from{font-size:14px;color:#352c25}
-  .mini-date{font-family:'Noto Serif SC',serif;font-size:9.5px;color:rgba(120,76,58,.62);letter-spacing:.08em}
+  .mini-foot{display:flex;justify-content:flex-end;align-items:baseline;gap:8px;margin-top:3px;padding-right:32px}
+  .mini-from{font-size:13.5px;color:#5e2324}
+  .paper-mini[data-card-style="nordic"] .mini-from{color:#234a78}
+  .paper-mini[data-card-style="oriental"] .mini-from{color:#961e20}
+  .mini-date{font-family:'Noto Serif SC',serif;font-size:9px;color:rgba(120,76,58,.62);letter-spacing:.08em}
   .wax-badge{
-    position:absolute;right:6px;bottom:-8px;width:30px;height:30px;border-radius:50%;
+    position:absolute;right:6px;bottom:-8px;width:29px;height:29px;border-radius:50%;
     background:radial-gradient(circle at 35% 32%, #e63935, #a3151b 68%, #6d0b10);
     box-shadow:0 4px 12px rgba(0,0,0,.48), inset 0 1.5px 3px rgba(255,200,180,.5), 0 0 0 1.5px rgba(245,208,138,.45);
-    display:flex;align-items:center;justify-content:center;color:#ffebd0;font-size:13px;z-index:3;
+    display:flex;align-items:center;justify-content:center;color:#ffebd0;font-size:12.5px;z-index:3;
+    transition:all .28s ease;
+  }
+  .paper-mini[data-card-style="nordic"] .wax-badge{
+    background:radial-gradient(circle at 35% 32%, #f4d68c, #b98934 68%, #734f16);
+    box-shadow:0 4px 12px rgba(0,0,0,.48), inset 0 1.5px 3px rgba(255,248,215,.6), 0 0 0 1.5px rgba(205,226,252,.55);
+    color:#fff9e6;
+  }
+  .paper-mini[data-card-style="oriental"] .wax-badge{
+    background:radial-gradient(circle at 35% 32%, #4a9d7c, #1e6248 68%, #0e3828);
+    box-shadow:0 4px 12px rgba(0,0,0,.48), inset 0 1.5px 3px rgba(190,255,226,.52), 0 0 0 1.5px rgba(245,212,138,.58);
+    color:#f6e8c2;
   }
 
   /* Velvet Burgundy & Champagne-Gold Form Box */
@@ -263,12 +331,56 @@
     background:rgba(12,7,14,.46);color:#fff8ee;font-family:inherit;font-size:12.5px;
     padding:7.5px 10px;outline:none;transition:border-color .2s, background .2s, box-shadow .2s;
   }
-  .field textarea{resize:none;line-height:1.48;height:110px;scrollbar-width:thin;scrollbar-color:rgba(245,208,138,.35) transparent}
+  .field textarea{resize:none;line-height:1.45;height:80px;scrollbar-width:thin;scrollbar-color:rgba(245,208,138,.35) transparent}
   .field input:focus,.field textarea:focus,.field select:focus{
     border-color:rgba(248,210,138,.72);background:rgba(24,11,18,.65);
     box-shadow:0 0 0 2.5px rgba(245,208,138,.14);
   }
   .field select option{background:#1b0c14;color:#fff5e6}
+
+  /* 3-Style Visual Pickers (Greeting Card Styles & 3D Christmas Tree Styles) */
+  .style-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .style-opt{
+    position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;
+    padding:5px 4px 6px;border-radius:11px;cursor:pointer;font-family:inherit;
+    border:1px solid rgba(245,208,138,.20);background:rgba(14,8,18,.48);
+    color:rgba(255,238,214,.86);transition:all .2s ease;text-align:center;overflow:hidden;
+  }
+  .style-opt:hover{border-color:rgba(245,208,138,.52);background:rgba(245,208,138,.10);transform:translateY(-1px)}
+  .style-opt.active{
+    border-color:rgba(252,218,145,.90);
+    background:linear-gradient(160deg,rgba(195,46,66,.34),rgba(130,90,32,.26));
+    box-shadow:0 0 0 1px rgba(252,218,145,.32), 0 6px 16px rgba(0,0,0,.34);
+    color:#fff9ec;
+  }
+  .style-opt.active::after{
+    content:'✓';position:absolute;top:4px;right:5px;width:15px;height:15px;border-radius:50%;
+    background:linear-gradient(135deg,#ffe9ac,#d69538);color:#2b1105;
+    font-size:9.5px;font-weight:800;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 2px 6px rgba(0,0,0,.45);
+  }
+  .style-thumb{
+    width:100%;aspect-ratio:4/3;border-radius:7px;overflow:hidden;position:relative;
+    border:1px solid rgba(255,235,195,.18);background:#120c18;
+  }
+  .style-thumb img{width:100%;height:100%;object-fit:cover;object-position:center 38%;display:block}
+  .tree-swatch{
+    width:100%;aspect-ratio:4/3;border-radius:7px;position:relative;overflow:hidden;
+    border:1px solid rgba(255,235,195,.20);display:flex;align-items:center;justify-content:center;
+  }
+  .tree-swatch svg{width:76%;height:84%;filter:drop-shadow(0 0 6px rgba(255,255,255,.35))}
+  .tree-swatch.sw-classic{
+    background:radial-gradient(circle at 50% 35%, rgba(255,212,126,.34), rgba(145,22,44,.52) 55%, #180814 100%);
+  }
+  .tree-swatch.sw-crystal{
+    background:radial-gradient(circle at 50% 34%, rgba(164,244,255,.38), rgba(24,86,158,.58) 55%, #071329 100%);
+  }
+  .tree-swatch.sw-sakura{
+    background:radial-gradient(circle at 50% 34%, rgba(255,186,222,.42), rgba(132,46,126,.54) 55%, #160922 100%);
+  }
+  .style-name{font-size:11px;font-weight:600;line-height:1.2;letter-spacing:.02em}
+  .style-sub{font-size:9px;line-height:1.15;color:rgba(252,226,188,.62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .style-opt.active .style-sub{color:rgba(255,238,205,.86)}
 
   .bgm-picker-row{display:flex;gap:6px;align-items:center}
   .bgm-picker-row select{flex:1;min-width:0}
@@ -674,9 +786,9 @@
       <div class="brand-sub">定制圣诞贺卡 · 60万粒子奇迹</div>
     </div>
 
-    <div class="paper-mini">
+    <div class="paper-mini" id="paperMini" data-card-style="classic">
       <div class="paper-inner">
-        <div class="post-stamp">❄ DEC 25<br>NORTH POLE</div>
+        <div class="post-stamp" id="miniStamp">❄ DEC 25<br>NORTH POLE</div>
         <div class="mini-to" id="miniTo">Dear 想一起过圣诞的你，</div>
         <div class="mini-body" id="miniBody"></div>
         <div class="mini-foot">
@@ -684,7 +796,7 @@
           <span class="mini-date" id="miniDate">2026.12.25</span>
         </div>
       </div>
-      <div class="wax-badge">❄</div>
+      <div class="wax-badge" id="miniWaxBadge">❄</div>
     </div>
 
     <div class="form-card">
@@ -723,6 +835,76 @@
         <div class="field">
           <label for="inDate"><span>❄ 日期</span><span class="char-count" id="cntDate">10 / 12</span></label>
           <input id="inDate" type="text" maxlength="12" value="2026.12.25" placeholder="2026.12.25">
+        </div>
+      </div>
+
+      <div class="field">
+        <label><span>✉ 选择贺卡样式（3 款手工纸艺）</span><span class="char-count" id="cardStyleLabel">经典松林</span></label>
+        <div class="style-grid" id="cardStyleGrid">
+          <button type="button" class="style-opt active" data-card-style="classic">
+            <div class="style-thumb"><img src="media/card_cover_print.jpg" alt="经典松林"></div>
+            <span class="style-name">经典松林</span>
+            <span class="style-sub">松绿棉纸 · 红漆</span>
+          </button>
+          <button type="button" class="style-opt" data-card-style="nordic">
+            <div class="style-thumb"><img src="media/card_nordic_cover.jpg" alt="极夜星霜"></div>
+            <span class="style-name">极夜星霜</span>
+            <span class="style-sub">星夜蓝纸 · 金漆</span>
+          </button>
+          <button type="button" class="style-opt" data-card-style="oriental">
+            <div class="style-thumb"><img src="media/card_oriental_cover.jpg" alt="绯红雪韵"></div>
+            <span class="style-name">绯红雪韵</span>
+            <span class="style-sub">洒金红笺 · 玉漆</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label><span>🎄 选择圣诞树样式（3 款创意 3D 粒子树）</span><span class="char-count" id="treeStyleLabel">奢华绯金</span></label>
+        <div class="style-grid" id="treeStyleGrid">
+          <button type="button" class="style-opt active" data-tree-style="classic">
+            <div class="tree-swatch sw-classic">
+              <svg viewBox="0 0 80 64" fill="none" aria-hidden="true">
+                <polygon points="40,5 42.4,11 49,11.3 43.8,15.3 45.6,21.5 40,17.8 34.4,21.5 36.2,15.3 31,11.3 37.6,11" fill="#ffe49e"/>
+                <path d="M40 18 L24 34 L31 34 L19 47 L28 47 L15 58 L65 58 L52 47 L61 47 L49 34 L56 34 Z" fill="url(#tsClassic)" stroke="#f8d288" stroke-width="1" opacity=".92"/>
+                <path d="M26 32 Q42 36 53 31 M21 45 Q42 50 59 43 M17 56 Q42 61 63 54" stroke="#ff3c58" stroke-width="2.4" stroke-linecap="round"/>
+                <defs><linearGradient id="tsClassic" x1="40" y1="18" x2="40" y2="58" gradientUnits="userSpaceOnUse"><stop stop-color="#ffd996"/><stop offset=".5" stop-color="#c42a46"/><stop offset="1" stop-color="#6b1024"/></linearGradient></defs>
+              </svg>
+            </div>
+            <span class="style-name">奢华绯金</span>
+            <span class="style-sub">十层冷杉 · 金星</span>
+          </button>
+          <button type="button" class="style-opt" data-tree-style="crystal">
+            <div class="tree-swatch sw-crystal">
+              <svg viewBox="0 0 80 64" fill="none" aria-hidden="true">
+                <path d="M40 4 L40 20 M32 12 L48 12 M34.5 6.5 L45.5 17.5 M45.5 6.5 L34.5 17.5" stroke="#e4fbff" stroke-width="1.8" stroke-linecap="round"/>
+                <polygon points="40,18 22,57 40,51 58,57" fill="url(#tsCrystal)" stroke="#a8f3ff" stroke-width="1.1"/>
+                <path d="M40 18 L40 54 M31 37 L40 31 L49 37 M25 49 L40 41 L55 49" stroke="#e6fcff" stroke-width="1.3" stroke-linecap="round" opacity=".9"/>
+                <path d="M27 36 Q42 40 52 33 M22 50 Q42 54 58 46" stroke="#c89eff" stroke-width="2" stroke-linecap="round" opacity=".88"/>
+                <defs><linearGradient id="tsCrystal" x1="40" y1="18" x2="40" y2="57" gradientUnits="userSpaceOnUse"><stop stop-color="#ffffff"/><stop offset=".45" stop-color="#62dcff"/><stop offset="1" stop-color="#1b56a8"/></linearGradient></defs>
+              </svg>
+            </div>
+            <span class="style-name">冰晶雪韵</span>
+            <span class="style-sub">六瓣晶塔 · 雪花</span>
+          </button>
+          <button type="button" class="style-opt" data-tree-style="sakura">
+            <div class="tree-swatch sw-sakura">
+              <svg viewBox="0 0 80 64" fill="none" aria-hidden="true">
+                <ellipse cx="40" cy="12" rx="12" ry="4" transform="rotate(-18 40 12)" stroke="#ffe2a6" stroke-width="1.2" opacity=".9"/>
+                <ellipse cx="40" cy="12" rx="12" ry="4" transform="rotate(18 40 12)" stroke="#f5b8ff" stroke-width="1.2" opacity=".85"/>
+                <circle cx="40" cy="12" r="3.4" fill="#fff4e4"/>
+                <path d="M40 18 C52 24, 24 31, 56 40 C66 43, 16 49, 60 57" stroke="url(#tsSakA)" stroke-width="4.2" stroke-linecap="round" opacity=".92"/>
+                <path d="M40 18 C28 24, 56 32, 24 41 C14 44, 64 50, 20 57" stroke="url(#tsSakB)" stroke-width="3.2" stroke-linecap="round" opacity=".82"/>
+                <circle cx="31" cy="29" r="2.2" fill="#ffd8ee"/><circle cx="51" cy="36" r="2.5" fill="#ffe6b2"/><circle cx="28" cy="48" r="2.6" fill="#ff9cc8"/><circle cx="53" cy="51" r="2.3" fill="#dcb8ff"/>
+                <defs>
+                  <linearGradient id="tsSakA" x1="40" y1="18" x2="40" y2="57" gradientUnits="userSpaceOnUse"><stop stop-color="#fff0f8"/><stop offset=".5" stop-color="#ff88be"/><stop offset="1" stop-color="#b858c8"/></linearGradient>
+                  <linearGradient id="tsSakB" x1="40" y1="18" x2="40" y2="57" gradientUnits="userSpaceOnUse"><stop stop-color="#ffe8b6"/><stop offset=".5" stop-color="#d49cff"/><stop offset="1" stop-color="#ff7ab4"/></linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <span class="style-name">星河樱雪</span>
+            <span class="style-sub">双旋星云 · 星环</span>
+          </button>
         </div>
       </div>
 
@@ -770,6 +952,7 @@
       <button type="button" class="glass-btn" id="editCardBtn">✉ 贺卡</button>
     </div>
     <div class="btn-row">
+      <button type="button" class="glass-btn" id="switchTreeBtn" title="切换 3 款创意 3D 圣诞树">🎄 换树</button>
       <button type="button" class="glass-btn" id="replayAllBtn">💌 重播</button>
       <button type="button" class="glass-btn" id="shareBtn">🔗 分享</button>
     </div>
@@ -1469,6 +1652,8 @@ function copyShareLink() {
   u.searchParams.set('date', d.date);
   u.searchParams.set('bgm', BGM_TRACKS[currentTrackIdx].id);
   u.searchParams.set('bg', String(activeBgIdx));
+  u.searchParams.set('cardStyle', activeCardStyle);
+  u.searchParams.set('treeStyle', activeTreeStyle);
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(u.toString())
       .then(() => showToast('✨ 贺卡分享链接已复制！'))
@@ -1987,7 +2172,100 @@ function makeRoundOrb(size, hexColor) {
   return m;
 }
 
-/* ---------- 圣诞树主体（~50万粒子） ---------- */
+/* ---------- 3 款创意 3D 粒子圣诞树注册表 & 共享动态色板 ---------- */
+const TREE_STYLE_ORDER = ['classic', 'crystal', 'sakura'];
+const TREE_STYLES = {
+  classic: {
+    id: 'classic',
+    name: '奢华绯金',
+    icon: '🎄',
+    tagline: '十层冷杉 · 绯红金边丝带 · 立体五角金星',
+    defaultBg: 0,
+    cometVecs: [[0.76, 0.88, 1.0], [1.0, 0.78, 0.32], [1.0, 0.18, 0.42]],
+    cometHex:  ['#d8f0ff', '#ffd87a', '#ff4570'],
+    cometRgb:  ['216,240,255', '255,216,122', '255,69,112'],
+    trailColA: [1.0, 0.80, 0.44],
+    trailColB: [1.0, 0.62, 0.72],
+    trailPlumeCol: [1.0, 0.80, 0.48],
+    trailHeadHex: 0xffe4ad,
+    flashTint: 0xffe8bf,
+    starGlowTint: 0xffe8bf,
+    starFlareTint: 0xfff3d4,
+    poolStops: [
+      [0, 'rgba(255,190,140,.72)'], [0.22, 'rgba(220,105,115,.26)'],
+      [0.52, 'rgba(130,52,98,.07)'], [1, 'rgba(0,0,0,0)']
+    ],
+    fwColors: [
+      ['#fff5d6', '#ffae4e'], ['#ffffff', '#ffd6a5'], ['#ff9cc6', '#ff5280'],
+      ['#d8fff4', '#7ed4ff'], ['#ffe8b8', '#ff8c70']
+    ],
+    greetStops: ['#fffdf6', '#fae0a8', '#d49a52', '#b37432'],
+    greetGlow: 'rgba(255,190,110,0.72)'
+  },
+  crystal: {
+    id: 'crystal',
+    name: '冰晶雪韵',
+    icon: '❄',
+    tagline: '六瓣雪花晶塔 · 极光棱镜丝带 · 八芒冰晶雪花',
+    defaultBg: 3,
+    cometVecs: [[0.92, 0.98, 1.0], [0.34, 0.86, 1.0], [0.76, 0.56, 1.0]],
+    cometHex:  ['#ecfbff', '#58dcff', '#c48eff'],
+    cometRgb:  ['236,251,255', '88,220,255', '196,142,255'],
+    trailColA: [0.46, 0.92, 1.0],
+    trailColB: [0.78, 0.58, 1.0],
+    trailPlumeCol: [0.54, 0.92, 1.0],
+    trailHeadHex: 0x9ef0ff,
+    flashTint: 0xc2f0ff,
+    starGlowTint: 0xb8f0ff,
+    starFlareTint: 0xe6fbff,
+    poolStops: [
+      [0, 'rgba(165,240,255,.78)'], [0.24, 'rgba(72,172,255,.32)'],
+      [0.54, 'rgba(128,96,225,.10)'], [1, 'rgba(0,0,0,0)']
+    ],
+    fwColors: [
+      ['#ffffff', '#72e4ff'], ['#e6fbff', '#58b4ff'], ['#f2e4ff', '#b47eff'],
+      ['#d8fff8', '#60ffd8'], ['#ffffff', '#c4e0ff']
+    ],
+    greetStops: ['#ffffff', '#dcf6ff', '#7ed4ff', '#6c98f0'],
+    greetGlow: 'rgba(110,214,255,0.78)'
+  },
+  sakura: {
+    id: 'sakura',
+    name: '星河樱雪',
+    icon: '🌸',
+    tagline: '双螺旋樱云星塔 · 玫瑰金双丝带 · 双环星轨日冕',
+    defaultBg: 2,
+    cometVecs: [[1.0, 0.56, 0.78], [1.0, 0.88, 0.58], [0.80, 0.62, 1.0]],
+    cometHex:  ['#ff90c6', '#ffe298', '#cea0ff'],
+    cometRgb:  ['255,144,198', '255,226,152', '206,160,255'],
+    trailColA: [1.0, 0.64, 0.84],
+    trailColB: [1.0, 0.86, 0.58],
+    trailPlumeCol: [1.0, 0.68, 0.86],
+    trailHeadHex: 0xffc4e2,
+    flashTint: 0xffd2e8,
+    starGlowTint: 0xffd4ea,
+    starFlareTint: 0xfff0f6,
+    poolStops: [
+      [0, 'rgba(255,182,216,.74)'], [0.24, 'rgba(232,126,188,.28)'],
+      [0.54, 'rgba(154,96,222,.09)'], [1, 'rgba(0,0,0,0)']
+    ],
+    fwColors: [
+      ['#fff0f8', '#ff7eb8'], ['#fff7e0', '#ffd078'], ['#f2e2ff', '#c284ff'],
+      ['#ffe4f0', '#ff9e82'], ['#ffffff', '#ffb8dc']
+    ],
+    greetStops: ['#fffcfe', '#ffe0ef', '#f5a4cb', '#d48ce8'],
+    greetGlow: 'rgba(248,145,204,0.76)'
+  }
+};
+
+let activeTreeStyle = 'classic';
+let builtTreeStyle = '';
+const COMET_COLS = TREE_STYLES.classic.cometVecs.map(([r, g, b]) => new THREE.Vector3(r, g, b));
+const COMET_HEX = [...TREE_STYLES.classic.cometHex];
+const COMET_RGB = [...TREE_STYLES.classic.cometRgb];
+let activeFwColors = TREE_STYLES.classic.fwColors;
+
+/* ---------- 圣诞树主体（~50万粒子，支持 3 套差异化 3D 构型热切换） ---------- */
 const treeGroup = new THREE.Group();
 scene.add(treeGroup);
 
@@ -2049,86 +2327,315 @@ const TREE_FS = /* glsl */`
     gl_FragColor = vec4(vC * vA * exp(-d*d*20.), 1.);
   }`;
 
-function buildTree() {
+function buildTree(styleId = 'classic') {
   const N = TREE_N;
-  const ORN = Math.min(720, Math.round(N * 0.0014));
-  const GARLAND = Math.min(18000, Math.round(N * 0.036));
+  const ORN = Math.min(styleId === 'sakura' ? 840 : 720, Math.round(N * 0.0016));
+  const GARLAND = Math.min(20000, Math.round(N * 0.038));
   const tgt = new Float32Array(N * 3), dir = new Float32Array(N * 3), cl = new Float32Array(N * 3),
         prm = new Float32Array(N * 4), typ = new Float32Array(N);
 
-  const bodyPal  = [['#3f0814', .26], ['#6c0f22', .25], ['#981d34', .17], ['#b84942', .12], ['#dca478', .10], ['#e57996', .06], ['#fff1e0', .04]];
-  const tipPal   = [['#f6d29c', .36], ['#ffd9b0', .22], ['#e6907e', .20], ['#fff7ec', .22]];
-  const sparkPal = [['#ffffff', .52], ['#fff0d2', .32], ['#ffd6e6', .16]];
-  const lightPal = [['#ffd378', .52], ['#ffae45', .28], ['#fff4cc', .20]];
-  const ornPal   = [['#e51e38', .32], ['#ffd068', .32], ['#fff0dc', .20], ['#ff9b42', .10], ['#d94270', .06]];
-  const garlandC = [['#fff4e2', .55], ['#ffd896', .45]];
-  const trunkC   = col('#36140e');
+  if (styleId === 'crystal') {
+    // ===== TREE #2: 冰晶雪韵 · 六瓣对称雪花晶柱尖塔（向上舒展冰晶花萼 + 垂悬晶棱冰柱 + 极光冰核） =====
+    const bodyPal  = [['#0a2452', .22], ['#143f7c', .24], ['#1e66ad', .20], ['#45a8f0', .14], ['#86e0ff', .10], ['#a880ff', .06], ['#eefbff', .04]];
+    const tipPal   = [['#ffffff', .44], ['#b4f4ff', .28], ['#7ad8ff', .16], ['#d2b0ff', .12]];
+    const sparkPal = [['#ffffff', .58], ['#c8f6ff', .28], ['#d8beff', .14]];
+    const lightPal = [['#90f2ff', .50], ['#ffffff', .28], ['#c69aff', .22]];
+    const ornPal   = [['#ffffff', .30], ['#7cf0ff', .30], ['#44baff', .20], ['#c694ff', .14], ['#88ffe8', .06]];
+    const icicleC  = [['#e8fcff', .55], ['#86e6ff', .32], ['#c8a6ff', .13]];
+    const coreIceC = [['#3ec4ff', .50], ['#b4f4ff', .35], ['#9878ff', .15]];
+    const C_TIERS = 8;
 
-  for (let i = 0; i < N; i++) {
-    let h = 1 - Math.pow(rnd(), 1 / 2.25);
-    let x, y, z, u = 1, tp = 0, c, size, inten, trunk = false;
-    const R = tierR(h), k = rnd();
+    for (let i = 0; i < N; i++) {
+      let h = 1 - Math.pow(rnd(), 1 / 2.2);
+      const env = R0 * 0.98 * Math.pow(1 - h, 1.03);
+      const crystalTier = env * (1 - 0.24 * ((h * C_TIERS) % 1)) + 0.06;
+      const twist = h * 0.72;
+      let x, y, z, u = 1, tp = 0, c, size, inten, coreIce = false;
+      const k = rnd();
 
-    if (i >= N - ORN) {
-      tp = 2;
-      h = Math.min(0.92, 1 - Math.pow(rnd(), 1 / 1.95));
-      const RR = tierR(h) * (0.91 + 0.08 * rnd()), a = rnd() * Math.PI * 2;
-      x = Math.cos(a) * RR; z = Math.sin(a) * RR; y = BASE_Y + h * H - 0.09 * RR;
-      c = pick(ornPal);
-      size = (0.125 + 0.135 * rnd()) * (0.58 + 0.62 * (1 - h));
-      inten = 0.68;
-    } else if (i >= N - ORN - GARLAND) {
-      tp = 3;
-      const layer = Math.floor(rnd() * 6);
-      const baseH = 0.08 + layer * 0.135;
-      const a = rnd() * Math.PI * 2;
-      const drape = Math.abs(Math.sin(a * (3.5 + layer * 0.5)));
-      h = clamp01(baseH + 0.045 * (1 - drape));
-      const RR = envelope(h) * 0.98 + 0.08;
-      x = Math.cos(a) * RR + gauss() * 0.015; z = Math.sin(a) * RR + gauss() * 0.015;
-      y = BASE_Y + h * H + gauss() * 0.015;
-      c = pick(garlandC);
-      size = 0.036 + 0.018 * rnd(); inten = 0.11 * GAIN;
-    } else if (k < 0.62) {
-      const sub = Math.floor(h * TIERS * 4);
-      const nb = Math.floor(9 + 28 * (1 - h));
-      const bi = Math.floor(rnd() * nb);
-      const a = (bi + hash1(sub)) / nb * Math.PI * 2 + (rnd() - .5) * 0.085;
-      u = Math.pow(rnd(), 0.58);
-      const r = R * u, sp = 0.028 + 0.105 * u;
-      x = Math.cos(a) * r + gauss() * sp; z = Math.sin(a) * r + gauss() * sp;
-      y = BASE_Y + h * H - 0.13 * R * u * u + gauss() * sp * 0.68;
-    } else if (k < 0.86) {
-      u = 0.88 + 0.12 * rnd(); const a = rnd() * Math.PI * 2, r = R * u;
-      x = Math.cos(a) * r; z = Math.sin(a) * r; y = BASE_Y + h * H - 0.13 * R * u * u + gauss() * 0.048;
-    } else if (k < 0.986) {
-      u = Math.sqrt(rnd()) * 0.82; const a = rnd() * Math.PI * 2, r = R * u;
-      x = Math.cos(a) * r; z = Math.sin(a) * r; y = BASE_Y + h * H + gauss() * 0.075;
-    } else {
-      trunk = true; u = 0.1;
-      const a = rnd() * Math.PI * 2, r = 0.18 * Math.sqrt(rnd());
-      x = Math.cos(a) * r; z = Math.sin(a) * r; y = -0.1 + rnd() * H * 0.55;
-    }
-
-    if (tp === 0) {
-      const s = rnd();
-      if (trunk) { c = trunkC; size = 0.038; inten = 0.018; }
-      else if (s < 0.0085) { tp = 1; c = pick(sparkPal); size = 0.052 + 0.038 * rnd(); inten = 0.48; }
-      else if (s < 0.015 && u > 0.72) { tp = 3; c = pick(lightPal); size = 0.072 + 0.03 * rnd(); inten = 0.56; }
-      else {
-        c = (u > 0.82 && rnd() < 0.42) ? pick(tipPal) : pick(bodyPal);
-        size = 0.032 + 0.022 * rnd();
-        inten = (0.011 + 0.025 * u) * GAIN;
+      if (i >= N - ORN) {
+        // 沿 6 条主雪花晶脊尖端悬浮的冰钻结晶球
+        tp = 2;
+        h = Math.min(0.92, 1 - Math.pow(rnd(), 1 / 1.9));
+        const wing = Math.floor(rnd() * 6);
+        const a = (wing * Math.PI) / 3 + h * 0.72 + (rnd() - 0.5) * 0.16;
+        const RR = (R0 * 0.98 * Math.pow(1 - h, 1.03) + 0.14) * (0.88 + 0.14 * rnd());
+        x = Math.cos(a) * RR; z = Math.sin(a) * RR;
+        y = BASE_Y + h * H + 0.12 * RR;
+        c = pick(ornPal);
+        size = (0.12 + 0.13 * rnd()) * (0.56 + 0.64 * (1 - h));
+        inten = 0.72;
+      } else if (i >= N - ORN - GARLAND) {
+        // 垂直垂落的晶莹冰凌棱柱 + 六角霜晶环（取代传统松树垂链）
+        tp = 3;
+        if (rnd() < 0.58) {
+          // 垂悬冰凌串
+          const tierIdx = Math.floor(rnd() * 7);
+          const wing = Math.floor(rnd() * 12);
+          const baseH = 0.09 + tierIdx * 0.125;
+          const a = (wing * Math.PI) / 6 + baseH * 0.72;
+          const RR = R0 * 0.98 * Math.pow(1 - baseH, 1.03) * (wing % 2 === 0 ? 1.02 : 0.76) + 0.08;
+          const drop = Math.pow(rnd(), 0.85) * (0.48 + 0.52 * (1 - baseH));
+          x = Math.cos(a) * RR + gauss() * 0.014;
+          z = Math.sin(a) * RR + gauss() * 0.014;
+          y = BASE_Y + baseH * H + 0.12 * RR - drop;
+          c = pick(icicleC);
+          size = (0.040 - 0.016 * drop) + 0.014 * rnd();
+          inten = 0.14 * GAIN;
+        } else {
+          // 六角星形几何冰晶环
+          const layer = Math.floor(rnd() * 6);
+          const baseH = 0.10 + layer * 0.14;
+          const seg = Math.floor(rnd() * 6), f = rnd();
+          const a0 = (seg * Math.PI) / 3 + baseH * 0.72;
+          const a1 = ((seg + 1) * Math.PI) / 3 + baseH * 0.72;
+          const RR = R0 * 0.98 * Math.pow(1 - baseH, 1.03) * 0.96 + 0.08;
+          x = (Math.cos(a0) * (1 - f) + Math.cos(a1) * f) * RR + gauss() * 0.016;
+          z = (Math.sin(a0) * (1 - f) + Math.sin(a1) * f) * RR + gauss() * 0.016;
+          y = BASE_Y + baseH * H + 0.12 * RR + gauss() * 0.015;
+          c = pick(icicleC);
+          size = 0.036 + 0.018 * rnd();
+          inten = 0.13 * GAIN;
+        }
+      } else if (k < 0.64) {
+        // 6 主雪花冰翼 + 6 副晶肋（棱角锐利且微微向上翘起如雕琢冰雕花瓣！）
+        const isPrimary = rnd() < 0.68;
+        const wing = Math.floor(rnd() * 6);
+        const baseA = (wing * Math.PI) / 3 + (isPrimary ? 0 : Math.PI / 6) + twist;
+        u = Math.pow(rnd(), 0.56);
+        const wingLen = crystalTier * (isPrimary ? 1.12 : 0.78);
+        // 棱脊上带 V 形雪花侧晶枝（类似真实六角雪花分叉）
+        const chevSide = (rnd() < 0.5 ? -1 : 1) * (rnd() < 0.36 ? (0.08 + 0.14 * u) : (rnd() * 0.05));
+        const a = baseA + chevSide * (1.15 - u * 0.45);
+        const r = wingLen * u;
+        const sp = 0.020 + 0.055 * u;
+        x = Math.cos(a) * r + gauss() * sp;
+        z = Math.sin(a) * r + gauss() * sp;
+        // 向上挑起的冰晶花瓣弧度（与 classic 向下垂落的松枝形成鲜明几何反差！）
+        y = BASE_Y + h * H + 0.16 * wingLen * Math.pow(u, 1.45) + gauss() * sp * 0.55;
+      } else if (k < 0.88) {
+        // 六芒棱面冰壳轮廓（cos(6*a) 形成清晰的六边形水晶切面）
+        const a = rnd() * Math.PI * 2;
+        const hexFacet = 0.84 + 0.24 * Math.pow(Math.abs(Math.cos(3 * (a - twist))), 1.5);
+        u = 0.82 + 0.18 * rnd();
+        const r = crystalTier * hexFacet * u;
+        x = Math.cos(a) * r; z = Math.sin(a) * r;
+        y = BASE_Y + h * H + 0.13 * r * u + gauss() * 0.042;
+      } else if (k < 0.96) {
+        // 内部冰雾折射填充
+        u = Math.sqrt(rnd()) * 0.72;
+        const a = rnd() * Math.PI * 2, r = crystalTier * u;
+        x = Math.cos(a) * r; z = Math.sin(a) * r;
+        y = BASE_Y + h * H + gauss() * 0.07;
+      } else {
+        // 中心发光冰晶棱柱心轴（从底到顶通体透亮）
+        coreIce = true; u = 0.18;
+        const hc = rnd() * 0.95;
+        const a = rnd() * Math.PI * 2, r = (0.28 * (1 - hc * 0.65)) * Math.sqrt(rnd());
+        x = Math.cos(a) * r; z = Math.sin(a) * r;
+        y = BASE_Y + hc * H;
       }
-    }
 
-    let dx = gauss(), dy = gauss(), dz = gauss();
-    const l = Math.hypot(dx, dy, dz) || 1, m = 2.2 + 7.2 * Math.sqrt(rnd());
-    tgt.set([x, y, z], i * 3);
-    dir.set([dx / l * m, dy / l * m * 0.82, dz / l * m], i * 3);
-    c.toArray(cl, i * 3);
-    prm.set([size, inten, Math.min(1, ((y - BASE_Y) / H) * 0.74 + rnd() * 0.26), rnd() * 6.283], i * 4);
-    typ[i] = tp;
+      if (tp === 0) {
+        const s = rnd();
+        if (coreIce) { c = pick(coreIceC); size = 0.044; inten = 0.045 * GAIN; }
+        else if (s < 0.011) { tp = 1; c = pick(sparkPal); size = 0.056 + 0.040 * rnd(); inten = 0.52; }
+        else if (s < 0.018 && u > 0.70) { tp = 3; c = pick(lightPal); size = 0.070 + 0.032 * rnd(); inten = 0.58; }
+        else {
+          c = (u > 0.78 && rnd() < 0.50) ? pick(tipPal) : pick(bodyPal);
+          size = 0.031 + 0.022 * rnd();
+          inten = (0.013 + 0.028 * u) * GAIN;
+        }
+      }
+
+      let dx = gauss(), dy = gauss(), dz = gauss();
+      const l = Math.hypot(dx, dy, dz) || 1, m = 2.2 + 7.2 * Math.sqrt(rnd());
+      tgt.set([x, y, z], i * 3);
+      dir.set([dx / l * m, dy / l * m * 0.82, dz / l * m], i * 3);
+      c.toArray(cl, i * 3);
+      prm.set([size, inten, Math.min(1, ((y - BASE_Y) / H) * 0.74 + rnd() * 0.26), rnd() * 6.283], i * 4);
+      typ[i] = tp;
+    }
+  } else if (styleId === 'sakura') {
+    // ===== TREE #3: 星河樱雪 · 双螺旋星云樱瓣飘带树（反相双星河旋臂 + 蓬松樱花云团 + 珍珠星雾） =====
+    const bodyPal  = [['#4a1238', .18], ['#7d1e5a', .20], ['#bf3d82', .20], ['#f072ae', .16], ['#ffb2d8', .12], ['#c68ef8', .09], ['#fff2f8', .05]];
+    const tipPal   = [['#ffd6ec', .34], ['#fff5fa', .28], ['#ffe2a8', .22], ['#dcb8ff', .16]];
+    const sparkPal = [['#ffffff', .48], ['#ffe4f4', .30], ['#ffe8b4', .22]];
+    const lightPal = [['#ffde9e', .46], ['#ffa4d2', .32], ['#e0c0ff', .22]];
+    const ornPal   = [['#ff8cc4', .30], ['#ffd4eb', .24], ['#ffe09e', .22], ['#cf9cff', .14], ['#fff7fc', .10]];
+    const streamC  = [['#ffeef8', .48], ['#ffc2e2', .30], ['#ffe2a8', .22]];
+    const coreNebC = [['#ff98c8', .45], ['#ffe0ad', .35], ['#caa0ff', .20]];
+    const ARMS = 2, ARM_TURNS = 3.15;
+
+    for (let i = 0; i < N; i++) {
+      let h = 1 - Math.pow(rnd(), 1 / 2.15);
+      const env = R0 * 1.03 * Math.pow(1 - h, 1.02) + 0.08;
+      let x, y, z, u = 1, tp = 0, c, size, inten, coreNeb = false;
+      const k = rnd();
+
+      if (i >= N - ORN) {
+        // 沿双螺旋星云旋臂轻盈浮动的樱粉珍珠与月光晶球
+        tp = 2;
+        h = Math.min(0.92, 1 - Math.pow(rnd(), 1 / 1.9));
+        const arm = i % 2;
+        const armAng = arm * Math.PI + h * ARM_TURNS * Math.PI * 2 + (rnd() - 0.5) * 0.72;
+        const RR = (R0 * 1.03 * Math.pow(1 - h, 1.02) + 0.14) * (0.86 + 0.18 * rnd());
+        x = Math.cos(armAng) * RR; z = Math.sin(armAng) * RR;
+        y = BASE_Y + h * H + (rnd() - 0.5) * 0.24;
+        c = pick(ornPal);
+        size = (0.13 + 0.14 * rnd()) * (0.58 + 0.62 * (1 - h));
+        inten = 0.70;
+      } else if (i >= N - ORN - GARLAND) {
+        // 环绕双星臂轻舞飞扬的樱瓣星尘气流（飘逸悬空流丝）
+        tp = 3;
+        const arm = i % 2;
+        const t = rnd();
+        h = 0.03 + 0.92 * t;
+        const ang = arm * Math.PI + t * (ARM_TURNS + 0.55) * Math.PI * 2;
+        const RR = (R0 * 1.03 * Math.pow(1 - h, 1.02) + 0.34) * (1 + 0.08 * Math.sin(t * 22));
+        const puff = 0.18 + 0.24 * (1 - h);
+        x = Math.cos(ang) * RR + gauss() * puff;
+        z = Math.sin(ang) * RR + gauss() * puff;
+        y = BASE_Y + h * H + Math.sin(t * 16 + arm * 3.14) * 0.18 + gauss() * 0.12;
+        c = pick(streamC);
+        size = 0.036 + 0.022 * rnd();
+        inten = 0.12 * GAIN;
+      } else if (k < 0.66) {
+        // 两条蓬松浪漫的双螺旋星云旋臂 + 有机樱花云团簇（呈现流动S型银河轮廓而非硬折松层！）
+        const arm = Math.floor(rnd() * ARMS);
+        // 将旋臂划分为有机花簇节点，营造云朵状樱花团感
+        const puffIdx = Math.floor(h * 34);
+        const hSnap = clamp01(h + (hash1(puffIdx * 17 + arm * 53) - 0.5) * 0.025);
+        const envP = R0 * 1.03 * Math.pow(1 - hSnap, 1.02) + 0.08;
+        const armAng = arm * Math.PI + hSnap * ARM_TURNS * Math.PI * 2;
+        u = Math.pow(rnd(), 0.52);
+        const angSpread = (0.36 + 0.42 * (1 - u)) * gauss();
+        const a = armAng + angSpread;
+        const r = envP * (0.28 + 0.78 * u);
+        const cloudSp = 0.08 + 0.24 * (1 - hSnap * 0.65) * u;
+        x = Math.cos(a) * r + gauss() * cloudSp;
+        z = Math.sin(a) * r + gauss() * cloudSp;
+        y = BASE_Y + hSnap * H + 0.10 * Math.sin(a * 2.0) + gauss() * cloudSp * 0.68;
+      } else if (k < 0.87) {
+        // 外层轻盈漂浮的樱花薄雾花冠（微带波浪涟漪）
+        const a = rnd() * Math.PI * 2;
+        const wave = 0.88 + 0.18 * Math.sin(a * 2.0 - h * ARM_TURNS * Math.PI * 2);
+        u = 0.84 + 0.16 * rnd();
+        const r = env * wave * u;
+        x = Math.cos(a) * r + gauss() * 0.06;
+        z = Math.sin(a) * r + gauss() * 0.06;
+        y = BASE_Y + h * H + gauss() * 0.09;
+      } else if (k < 0.965) {
+        // 内部梦幻粉紫星云核雾
+        u = Math.sqrt(rnd()) * 0.74;
+        const a = rnd() * Math.PI * 2, r = env * u;
+        x = Math.cos(a) * r; z = Math.sin(a) * r;
+        y = BASE_Y + h * H + gauss() * 0.10;
+      } else {
+        // 暖香槟粉金中心星柱光雾
+        coreNeb = true; u = 0.22;
+        const hc = rnd() * 0.94;
+        const a = rnd() * Math.PI * 2, r = 0.34 * (1 - hc * 0.55) * Math.sqrt(rnd());
+        x = Math.cos(a) * r; z = Math.sin(a) * r;
+        y = BASE_Y + hc * H;
+      }
+
+      if (tp === 0) {
+        const s = rnd();
+        if (coreNeb) { c = pick(coreNebC); size = 0.044; inten = 0.042 * GAIN; }
+        else if (s < 0.010) { tp = 1; c = pick(sparkPal); size = 0.054 + 0.040 * rnd(); inten = 0.50; }
+        else if (s < 0.018 && u > 0.68) { tp = 3; c = pick(lightPal); size = 0.074 + 0.032 * rnd(); inten = 0.56; }
+        else {
+          c = (u > 0.78 && rnd() < 0.48) ? pick(tipPal) : pick(bodyPal);
+          size = 0.034 + 0.024 * rnd();
+          inten = (0.012 + 0.027 * u) * GAIN;
+        }
+      }
+
+      let dx = gauss(), dy = gauss(), dz = gauss();
+      const l = Math.hypot(dx, dy, dz) || 1, m = 2.2 + 7.2 * Math.sqrt(rnd());
+      tgt.set([x, y, z], i * 3);
+      dir.set([dx / l * m, dy / l * m * 0.82, dz / l * m], i * 3);
+      c.toArray(cl, i * 3);
+      prm.set([size, inten, Math.min(1, ((y - BASE_Y) / H) * 0.74 + rnd() * 0.26), rnd() * 6.283], i * 4);
+      typ[i] = tp;
+    }
+  } else {
+    // ===== TREE #1: 奢华绯金 · 经典十层冷杉树 =====
+    const bodyPal  = [['#3f0814', .26], ['#6c0f22', .25], ['#981d34', .17], ['#b84942', .12], ['#dca478', .10], ['#e57996', .06], ['#fff1e0', .04]];
+    const tipPal   = [['#f6d29c', .36], ['#ffd9b0', .22], ['#e6907e', .20], ['#fff7ec', .22]];
+    const sparkPal = [['#ffffff', .52], ['#fff0d2', .32], ['#ffd6e6', .16]];
+    const lightPal = [['#ffd378', .52], ['#ffae45', .28], ['#fff4cc', .20]];
+    const ornPal   = [['#e51e38', .32], ['#ffd068', .32], ['#fff0dc', .20], ['#ff9b42', .10], ['#d94270', .06]];
+    const garlandC = [['#fff4e2', .55], ['#ffd896', .45]];
+    const trunkC   = col('#36140e');
+
+    for (let i = 0; i < N; i++) {
+      let h = 1 - Math.pow(rnd(), 1 / 2.25);
+      let x, y, z, u = 1, tp = 0, c, size, inten, trunk = false;
+      const R = tierR(h), k = rnd();
+
+      if (i >= N - ORN) {
+        tp = 2;
+        h = Math.min(0.92, 1 - Math.pow(rnd(), 1 / 1.95));
+        const RR = tierR(h) * (0.91 + 0.08 * rnd()), a = rnd() * Math.PI * 2;
+        x = Math.cos(a) * RR; z = Math.sin(a) * RR; y = BASE_Y + h * H - 0.09 * RR;
+        c = pick(ornPal);
+        size = (0.125 + 0.135 * rnd()) * (0.58 + 0.62 * (1 - h));
+        inten = 0.68;
+      } else if (i >= N - ORN - GARLAND) {
+        tp = 3;
+        const layer = Math.floor(rnd() * 6);
+        const baseH = 0.08 + layer * 0.135;
+        const a = rnd() * Math.PI * 2;
+        const drape = Math.abs(Math.sin(a * (3.5 + layer * 0.5)));
+        h = clamp01(baseH + 0.045 * (1 - drape));
+        const RR = envelope(h) * 0.98 + 0.08;
+        x = Math.cos(a) * RR + gauss() * 0.015; z = Math.sin(a) * RR + gauss() * 0.015;
+        y = BASE_Y + h * H + gauss() * 0.015;
+        c = pick(garlandC);
+        size = 0.036 + 0.018 * rnd(); inten = 0.11 * GAIN;
+      } else if (k < 0.62) {
+        const sub = Math.floor(h * TIERS * 4);
+        const nb = Math.floor(9 + 28 * (1 - h));
+        const bi = Math.floor(rnd() * nb);
+        const a = (bi + hash1(sub)) / nb * Math.PI * 2 + (rnd() - .5) * 0.085;
+        u = Math.pow(rnd(), 0.58);
+        const r = R * u, sp = 0.028 + 0.105 * u;
+        x = Math.cos(a) * r + gauss() * sp; z = Math.sin(a) * r + gauss() * sp;
+        y = BASE_Y + h * H - 0.13 * R * u * u + gauss() * sp * 0.68;
+      } else if (k < 0.86) {
+        u = 0.88 + 0.12 * rnd(); const a = rnd() * Math.PI * 2, r = R * u;
+        x = Math.cos(a) * r; z = Math.sin(a) * r; y = BASE_Y + h * H - 0.13 * R * u * u + gauss() * 0.048;
+      } else if (k < 0.986) {
+        u = Math.sqrt(rnd()) * 0.82; const a = rnd() * Math.PI * 2, r = R * u;
+        x = Math.cos(a) * r; z = Math.sin(a) * r; y = BASE_Y + h * H + gauss() * 0.075;
+      } else {
+        trunk = true; u = 0.1;
+        const a = rnd() * Math.PI * 2, r = 0.18 * Math.sqrt(rnd());
+        x = Math.cos(a) * r; z = Math.sin(a) * r; y = -0.1 + rnd() * H * 0.55;
+      }
+
+      if (tp === 0) {
+        const s = rnd();
+        if (trunk) { c = trunkC; size = 0.038; inten = 0.018; }
+        else if (s < 0.0085) { tp = 1; c = pick(sparkPal); size = 0.052 + 0.038 * rnd(); inten = 0.48; }
+        else if (s < 0.015 && u > 0.72) { tp = 3; c = pick(lightPal); size = 0.072 + 0.03 * rnd(); inten = 0.56; }
+        else {
+          c = (u > 0.82 && rnd() < 0.42) ? pick(tipPal) : pick(bodyPal);
+          size = 0.032 + 0.022 * rnd();
+          inten = (0.011 + 0.025 * u) * GAIN;
+        }
+      }
+
+      let dx = gauss(), dy = gauss(), dz = gauss();
+      const l = Math.hypot(dx, dy, dz) || 1, m = 2.2 + 7.2 * Math.sqrt(rnd());
+      tgt.set([x, y, z], i * 3);
+      dir.set([dx / l * m, dy / l * m * 0.82, dz / l * m], i * 3);
+      c.toArray(cl, i * 3);
+      prm.set([size, inten, Math.min(1, ((y - BASE_Y) / H) * 0.74 + rnd() * 0.26), rnd() * 6.283], i * 4);
+      typ[i] = tp;
+    }
   }
 
   const g = geo({ position: [tgt, 3], aDir: [dir, 3], aColor: [cl, 3], aP: [prm, 4], aType: [typ, 1] }, N);
@@ -2139,12 +2646,13 @@ function buildTree() {
   });
   return makePoints(g, m, treeGroup);
 }
-const tree = buildTree();
+let tree = null;
 
-/* ---------- 三股锥形螺旋上升建树（头部饱满闪亮 + 细长拖尾） ---------- */
+/* ---------- 三股锥形螺旋上升建树（动态联动当前树系色板） ---------- */
 const HELIX_VS = /* glsl */`
   attribute vec4 aH;
   uniform float uT, uScale;
+  uniform vec3 uCol[3];
   varying vec3 vC; varying float vA;
   vec3 h3(float n){ return fract(sin(vec3(n, n+1.7, n+3.1) * 43758.5453)) - .5; }
   void main(){
@@ -2173,20 +2681,18 @@ const HELIX_VS = /* glsl */`
     if(ps < 1.4){ a *= ps*ps/1.96; ps = 1.4; }
     gl_PointSize = vis > .001 ? ps : 0.;
 
-    vec3 c0 = vec3(.90, .95, 1.0);
-    vec3 c1 = vec3(1.0, .80, .36);
-    vec3 c2 = vec3(1.0, .20, .42);
-    vec3 baseC = (st < .5) ? c0 : (st < 1.5 ? c1 : c2);
-    vC = mix(baseC, vec3(1., .98, .94), headBoost * .55); vA = a;
+    int ci = int(st + .5);
+    vec3 baseC = uCol[ci];
+    vC = mix(baseC, vec3(1., .98, .96), headBoost * .55); vA = a;
   }`;
 {
   const arr = new Float32Array(HELIX_N * 4);
   for (let i = 0; i < HELIX_N; i++) arr.set([i % 3, rnd(), Math.pow(rnd(), 1.5), rnd() * 200], i * 4);
-  makePoints(geo({ aH: [arr, 4] }, HELIX_N), pointsMat({}, HELIX_VS));
+  makePoints(geo({ aH: [arr, 4] }, HELIX_N), pointsMat({}, HELIX_VS, SOFT_FS, { uCol: { value: COMET_COLS } }));
 }
 const helixHeadSprites = [0xd8f0ff, 0xffdc7e, 0xff4872].map(hex => makeRoundOrb(1.85, hex));
 
-/* ---------- 丝绒红金边螺旋丝带 ---------- */
+/* ---------- 螺旋丝带（3 款树各自拥有专属材质与拓扑：绯金丝绒 / 极光冰棱 / 双股樱粉星纱） ---------- */
 const RIBBON_VS = /* glsl */`
   attribute vec3 aColor; attribute vec4 aP;
   uniform float uTime, uScale, uReveal;
@@ -2206,111 +2712,332 @@ const RIBBON_VS = /* glsl */`
     float ps = aP.x * uScale / -mv.z;
     if(ps < 1.5){ a *= ps*ps/2.25; ps = 1.5; }
     gl_PointSize = ps * vis;
-    vC = mix(aColor, vec3(1., .90, .66), front * .75); vA = a;
+    vC = mix(aColor, vec3(1., .96, .88), front * .75); vA = a;
   }`;
 const ribbonMat = pointsMat({}, RIBBON_VS, SOFT_FS, { uReveal: { value: 0 } });
-{
-  const N = RIBBON_N, TURNS = 4.15;
+let ribbonPts = null;
+
+function buildRibbon(styleId = 'classic') {
+  const N = RIBBON_N;
   const pos = new Float32Array(N * 3), c = new Float32Array(N * 3), p = new Float32Array(N * 4);
-  const red = col('#e6102c'), deep = col('#9c071b'), gold = col('#ffe299'), tmp = new THREE.Color();
-  for (let i = 0; i < N; i++) {
-    let t, h;
-    do { t = rnd(); h = 0.01 + 0.91 * t; } while (rnd() > (envelope(h) + 0.45) / (R0 + 0.45));
-    const th = t * TURNS * Math.PI * 2;
-    let s;
-    if (rnd() < 0.24) s = (rnd() < 0.5 ? -1 : 1) * (0.86 + 0.14 * rnd());
-    else s = rnd() * 2 - 1;
-    const w = 0.34 * (1 - 0.44 * t);
-    const baseFlare = Math.exp(-t * 14) * 0.45;
-    const r = envelope(h) * 0.99 + 0.30 + baseFlare - s * w * 0.26 + gauss() * 0.008;
-    const y = BASE_Y + h * H + s * w + Math.sin(th * 2.0) * 0.05;
-    pos.set([Math.cos(th) * r, y, Math.sin(th) * r], i * 3);
-    const edge = Math.pow(clamp01((Math.abs(s) - 0.78) / 0.22), 1.25);
-    tmp.copy(rnd() < 0.28 ? deep : red).lerp(gold, edge);
-    tmp.toArray(c, i * 3);
-    p.set([0.034 + 0.020 * rnd(), (0.17 + edge * 0.34) * GAIN, t, rnd() * 6.28], i * 4);
-  }
-  makePoints(geo({ position: [pos, 3], aColor: [c, 3], aP: [p, 4] }), ribbonMat, treeGroup);
-}
+  const tmp = new THREE.Color();
 
-/* ---------- 立体多面体金线五角星 ---------- */
-const starGroup = new THREE.Group();
-starGroup.position.set(0, BASE_Y + H + 0.55, 0);
-treeGroup.add(starGroup);
-{
-  const outerR = 0.68, innerR = 0.265, depthZ = 0.21;
-  const poly = [];
-  for (let k = 0; k < 10; k++) {
-    const a = Math.PI / 2 + k * Math.PI / 5, r = k % 2 ? innerR : outerR;
-    poly.push([Math.cos(a) * r, Math.sin(a) * r]);
-  }
-  const N = STAR_N, pos = new Float32Array(N * 3), c = new Float32Array(N * 3), p = new Float32Array(N * 4);
-  for (let i = 0; i < N; i++) {
-    const mode = rnd();
-    let x, y, z, inten, sz;
-    if (mode < 0.42) {
-      const k = Math.floor(rnd() * 10), f = rnd();
-      const [ax, ay] = poly[k], [bx, by] = poly[(k + 1) % 10];
-      x = ax + (bx - ax) * f; y = ay + (by - ay) * f; z = gauss() * 0.008;
-      inten = 0.22; sz = 0.034;
-    } else if (mode < 0.74) {
-      const k = Math.floor(rnd() * 10), f = rnd(), side = rnd() < 0.5 ? 1 : -1;
-      const [ax, ay] = poly[k];
-      x = ax * f; y = ay * f; z = side * depthZ * (1 - f) + gauss() * 0.006;
-      inten = (k % 2 === 0 ? 0.20 : 0.14); sz = 0.032;
-    } else {
-      const k = Math.floor(rnd() * 10), side = rnd() < 0.5 ? 1 : -1;
-      let u = rnd(), v = rnd(); if (u + v > 1) { u = 1 - u; v = 1 - v; }
-      const [ax, ay] = poly[k], [bx, by] = poly[(k + 1) % 10];
-      x = ax * u + bx * v; y = ay * u + by * v;
-      z = side * depthZ * Math.max(0, 1 - u - v) + gauss() * 0.01;
-      inten = 0.045; sz = 0.030;
+  if (styleId === 'crystal') {
+    const TURNS = 3.65;
+    const cyan = col('#28b6ff'), deep = col('#1654a8'), prism = col('#c892ff'), iceW = col('#f0fcff');
+    for (let i = 0; i < N; i++) {
+      let t, h;
+      do { t = rnd(); h = 0.02 + 0.90 * t; } while (rnd() > (envelope(h) + 0.45) / (R0 + 0.45));
+      const th = t * TURNS * Math.PI * 2;
+      let s = rnd() < 0.28 ? (rnd() < 0.5 ? -1 : 1) * (0.85 + 0.15 * rnd()) : (rnd() * 2 - 1);
+      const w = 0.28 * (1 - 0.40 * t);
+      const baseFlare = Math.exp(-t * 12) * 0.42;
+      const r = envelope(h) * 1.00 + 0.34 + baseFlare - s * w * 0.22 + gauss() * 0.008;
+      // 呼应六瓣水晶塔的极光幕布晶波起伏
+      const y = BASE_Y + h * H + s * w + Math.sin(th * 6.0) * 0.065;
+      pos.set([Math.cos(th) * r, y, Math.sin(th) * r], i * 3);
+      const edge = Math.pow(clamp01((Math.abs(s) - 0.75) / 0.25), 1.15);
+      tmp.copy(rnd() < 0.30 ? deep : cyan).lerp(s > 0 ? iceW : prism, edge * 0.95);
+      tmp.toArray(c, i * 3);
+      p.set([0.032 + 0.020 * rnd(), (0.18 + edge * 0.36) * GAIN, t, rnd() * 6.28], i * 4);
     }
-    pos.set([x, y, z], i * 3);
-    pick(mode < 0.74 ? [['#fff9ea', 3], ['#ffe196', 2]] : [['#f7c365', 3], ['#ffe4a6', 2]]).toArray(c, i * 3);
-    p.set([sz, inten * GAIN, rnd() * 6.28, rnd()], i * 4);
+  } else if (styleId === 'sakura') {
+    // 双股反相轻纱丝带：一股樱粉香槟金，一股星辰薰衣草珍珠白！
+    const TURNS = 3.85;
+    const roseA = col('#ff5c9e'), deepA = col('#b82868'), goldA = col('#ffe4a6');
+    const lavB  = col('#a470ff'), deepB = col('#5e38a8'), pearlB = col('#fff4ff');
+    for (let i = 0; i < N; i++) {
+      const strand = i % 2;
+      let t, h;
+      do { t = rnd(); h = 0.015 + 0.905 * t; } while (rnd() > (envelope(h) + 0.45) / (R0 + 0.45));
+      const th = t * TURNS * Math.PI * 2 + strand * Math.PI;
+      let s = rnd() < 0.26 ? (rnd() < 0.5 ? -1 : 1) * (0.86 + 0.14 * rnd()) : (rnd() * 2 - 1);
+      const w = 0.21 * (1 - 0.38 * t);
+      const baseFlare = Math.exp(-t * 13) * 0.46;
+      const r = envelope(h) * 1.02 + 0.36 + baseFlare - s * w * 0.24 + gauss() * 0.010;
+      const y = BASE_Y + h * H + s * w + Math.sin(th * 2.0 + strand * 1.57) * 0.07;
+      pos.set([Math.cos(th) * r, y, Math.sin(th) * r], i * 3);
+      const edge = Math.pow(clamp01((Math.abs(s) - 0.76) / 0.24), 1.2);
+      if (strand === 0) tmp.copy(rnd() < 0.28 ? deepA : roseA).lerp(goldA, edge);
+      else tmp.copy(rnd() < 0.28 ? deepB : lavB).lerp(pearlB, edge);
+      tmp.toArray(c, i * 3);
+      p.set([0.032 + 0.018 * rnd(), (0.17 + edge * 0.34) * GAIN, t, rnd() * 6.28], i * 4);
+    }
+  } else {
+    const TURNS = 4.15;
+    const red = col('#e6102c'), deep = col('#9c071b'), gold = col('#ffe299');
+    for (let i = 0; i < N; i++) {
+      let t, h;
+      do { t = rnd(); h = 0.01 + 0.91 * t; } while (rnd() > (envelope(h) + 0.45) / (R0 + 0.45));
+      const th = t * TURNS * Math.PI * 2;
+      let s = rnd() < 0.24 ? (rnd() < 0.5 ? -1 : 1) * (0.86 + 0.14 * rnd()) : (rnd() * 2 - 1);
+      const w = 0.34 * (1 - 0.44 * t);
+      const baseFlare = Math.exp(-t * 14) * 0.45;
+      const r = envelope(h) * 0.99 + 0.30 + baseFlare - s * w * 0.26 + gauss() * 0.008;
+      const y = BASE_Y + h * H + s * w + Math.sin(th * 2.0) * 0.05;
+      pos.set([Math.cos(th) * r, y, Math.sin(th) * r], i * 3);
+      const edge = Math.pow(clamp01((Math.abs(s) - 0.78) / 0.22), 1.25);
+      tmp.copy(rnd() < 0.28 ? deep : red).lerp(gold, edge);
+      tmp.toArray(c, i * 3);
+      p.set([0.034 + 0.020 * rnd(), (0.17 + edge * 0.34) * GAIN, t, rnd() * 6.28], i * 4);
+    }
   }
-  makePoints(geo({ position: [pos, 3], aColor: [c, 3], aP: [p, 4] }), pointsMat({ TWINKLE: 1 }), starGroup);
+  return makePoints(geo({ position: [pos, 3], aColor: [c, 3], aP: [p, 4] }), ribbonMat, treeGroup);
 }
-const starGlow = makeSprite(glowTex, 1.48); starGroup.add(starGlow);
-const starCoreFlare = makeSprite(crossFlareTex, 0.92, 0.92, 0xfff3d4); starGroup.add(starCoreFlare);
 
-/* ---------- 地面镜面光池 ---------- */
+/* ---------- 3 款专属立体树顶星雕塑（五角金星 / 八芒雪花冰晶 / 天体双环星轨日冕） ---------- */
+const starGroup = new THREE.Group();
+starGroup.position.set(0, BASE_Y + H + 0.58, 0);
+treeGroup.add(starGroup);
+const starGlow = makeSprite(glowTex, 1.52); starGroup.add(starGlow);
+const starCoreFlare = makeSprite(crossFlareTex, 0.96, 0.96, 0xfff3d4); starGroup.add(starCoreFlare);
+let starBodyObjs = [];
+let starOrbitalRings = [];
+
+function buildStarTopper(styleId = 'classic') {
+  // 清理旧树顶粒子模型（保留共用 starGlow & starCoreFlare）
+  for (const obj of starBodyObjs) {
+    starGroup.remove(obj);
+    if (obj.geometry) obj.geometry.dispose();
+    if (obj.material) obj.material.dispose();
+  }
+  starBodyObjs = [];
+  starOrbitalRings = [];
+
+  const N = STAR_N;
+  const pos = new Float32Array(N * 3), c = new Float32Array(N * 3), p = new Float32Array(N * 4);
+
+  if (styleId === 'crystal') {
+    // 立体八芒冰晶雪花 + 雪花枝杈 + 八角钻石内环
+    const poly = [];
+    for (let k = 0; k < 16; k++) {
+      const a = Math.PI / 2 + k * Math.PI / 8;
+      const r = k % 2 === 1 ? 0.24 : (k % 4 === 0 ? 0.92 : 0.60);
+      poly.push([Math.cos(a) * r, Math.sin(a) * r]);
+    }
+    const depthZ = 0.24;
+    for (let i = 0; i < N; i++) {
+      const mode = rnd();
+      let x, y, z, inten, sz;
+      if (mode < 0.34) {
+        // 棱角外轮廓
+        const k = Math.floor(rnd() * 16), f = rnd();
+        const [ax, ay] = poly[k], [bx, by] = poly[(k + 1) % 16];
+        x = ax + (bx - ax) * f; y = ay + (by - ay) * f; z = gauss() * 0.008;
+        inten = 0.24; sz = 0.034;
+      } else if (mode < 0.62) {
+        // 8 条主/副立体晶棱
+        const k = Math.floor(rnd() * 16), f = rnd(), side = rnd() < 0.5 ? 1 : -1;
+        const [ax, ay] = poly[k];
+        x = ax * f; y = ay * f; z = side * depthZ * (1 - f) + gauss() * 0.006;
+        inten = k % 2 === 0 ? 0.22 : 0.14; sz = 0.032;
+      } else if (mode < 0.84) {
+        // 雪花分叉 V 形侧晶枝（长在 4 条主长轴上）
+        const arm = Math.floor(rnd() * 4);
+        const aBase = Math.PI / 2 + arm * Math.PI / 2;
+        const tRoot = rnd() < 0.5 ? 0.50 : 0.72;
+        const side = rnd() < 0.5 ? 1 : -1;
+        const f = rnd();
+        const brLen = tRoot < 0.6 ? 0.26 : 0.17;
+        const aBr = aBase + side * 0.62;
+        x = Math.cos(aBase) * (0.92 * tRoot) + Math.cos(aBr) * brLen * f;
+        y = Math.sin(aBase) * (0.92 * tRoot) + Math.sin(aBr) * brLen * f;
+        z = gauss() * 0.012;
+        inten = 0.22; sz = 0.030;
+      } else {
+        // 八角钻石内环
+        const a = rnd() * Math.PI * 2;
+        const r = 0.30 + gauss() * 0.012;
+        x = Math.cos(a) * r; y = Math.sin(a) * r; z = Math.sin(a * 4) * 0.06;
+        inten = 0.18; sz = 0.030;
+      }
+      pos.set([x, y, z], i * 3);
+      pick(mode < 0.72 ? [['#ffffff', 4], ['#a8f2ff', 3], ['#d4b4ff', 1]] : [['#7ee6ff', 3], ['#ffffff', 2]]).toArray(c, i * 3);
+      p.set([sz, inten * GAIN, rnd() * 6.28, rnd()], i * 4);
+    }
+    const pts = makePoints(geo({ position: [pos, 3], aColor: [c, 3], aP: [p, 4] }), pointsMat({ TWINKLE: 1 }), starGroup);
+    starBodyObjs.push(pts);
+  } else if (styleId === 'sakura') {
+    // 1) 中央 12 芒天体日冕星
+    const coreN = Math.round(N * 0.62);
+    const posC = new Float32Array(coreN * 3), cC = new Float32Array(coreN * 3), pC = new Float32Array(coreN * 4);
+    const poly = [];
+    for (let k = 0; k < 24; k++) {
+      const a = Math.PI / 2 + k * Math.PI / 12;
+      const r = k % 2 === 1 ? 0.20 : (k % 4 === 0 ? 0.64 : 0.42);
+      poly.push([Math.cos(a) * r, Math.sin(a) * r]);
+    }
+    for (let i = 0; i < coreN; i++) {
+      const mode = rnd();
+      let x, y, z, inten, sz;
+      if (mode < 0.48) {
+        const k = Math.floor(rnd() * 24), f = rnd();
+        const [ax, ay] = poly[k], [bx, by] = poly[(k + 1) % 24];
+        x = ax + (bx - ax) * f; y = ay + (by - ay) * f; z = gauss() * 0.008;
+        inten = 0.23; sz = 0.032;
+      } else {
+        const k = Math.floor(rnd() * 24), f = rnd(), side = rnd() < 0.5 ? 1 : -1;
+        const [ax, ay] = poly[k];
+        x = ax * f; y = ay * f; z = side * 0.19 * (1 - f) + gauss() * 0.008;
+        inten = k % 2 === 0 ? 0.21 : 0.12; sz = 0.030;
+      }
+      posC.set([x, y, z], i * 3);
+      pick([['#fff8f0', 4], ['#ffe0a4', 3], ['#ffb4da', 2]]).toArray(cC, i * 3);
+      pC.set([sz, inten * GAIN, rnd() * 6.28, rnd()], i * 4);
+    }
+    starBodyObjs.push(makePoints(geo({ position: [posC, 3], aColor: [cC, 3], aP: [pC, 4] }), pointsMat({ TWINKLE: 1 }), starGroup));
+
+    // 2) 两道反向倾斜的 3D 星轨星环（如星盘双环绕着中心日冕优雅公转！）
+    const ringN = Math.round(N * 0.19);
+    const ringConfigs = [
+      { rad: 0.94, rotX: 1.12, rotY: 0.35, pal: [['#ffe2a6', 4], ['#fff8f2', 3], ['#ffa6d4', 2]] },
+      { rad: 0.80, rotX: -1.08, rotY: -0.45, pal: [['#dcb4ff', 4], ['#fff4fc', 3], ['#ff96c8', 2]] }
+    ];
+    for (const rc of ringConfigs) {
+      const rp = new Float32Array(ringN * 3), rcc = new Float32Array(ringN * 3), rpr = new Float32Array(ringN * 4);
+      for (let i = 0; i < ringN; i++) {
+        const a = rnd() * Math.PI * 2;
+        const isBead = rnd() < 0.08;
+        const r = rc.rad + gauss() * (isBead ? 0.005 : 0.016);
+        rp.set([Math.cos(a) * r, Math.sin(a) * r, gauss() * 0.012], i * 3);
+        pick(rc.pal).toArray(rcc, i * 3);
+        rpr.set([isBead ? 0.056 : 0.028, (isBead ? 0.38 : 0.20) * GAIN, rnd() * 6.28, rnd()], i * 4);
+      }
+      const ringObj = makePoints(geo({ position: [rp, 3], aColor: [rcc, 3], aP: [rpr, 4] }), pointsMat({ TWINKLE: 1 }), starGroup);
+      ringObj.rotation.set(rc.rotX, rc.rotY, 0);
+      starBodyObjs.push(ringObj);
+      starOrbitalRings.push(ringObj);
+    }
+  } else {
+    // 经典立体多面体金线五角星
+    const outerR = 0.68, innerR = 0.265, depthZ = 0.21;
+    const poly = [];
+    for (let k = 0; k < 10; k++) {
+      const a = Math.PI / 2 + k * Math.PI / 5, r = k % 2 ? innerR : outerR;
+      poly.push([Math.cos(a) * r, Math.sin(a) * r]);
+    }
+    for (let i = 0; i < N; i++) {
+      const mode = rnd();
+      let x, y, z, inten, sz;
+      if (mode < 0.42) {
+        const k = Math.floor(rnd() * 10), f = rnd();
+        const [ax, ay] = poly[k], [bx, by] = poly[(k + 1) % 10];
+        x = ax + (bx - ax) * f; y = ay + (by - ay) * f; z = gauss() * 0.008;
+        inten = 0.22; sz = 0.034;
+      } else if (mode < 0.74) {
+        const k = Math.floor(rnd() * 10), f = rnd(), side = rnd() < 0.5 ? 1 : -1;
+        const [ax, ay] = poly[k];
+        x = ax * f; y = ay * f; z = side * depthZ * (1 - f) + gauss() * 0.006;
+        inten = (k % 2 === 0 ? 0.20 : 0.14); sz = 0.032;
+      } else {
+        const k = Math.floor(rnd() * 10), side = rnd() < 0.5 ? 1 : -1;
+        let u = rnd(), v = rnd(); if (u + v > 1) { u = 1 - u; v = 1 - v; }
+        const [ax, ay] = poly[k], [bx, by] = poly[(k + 1) % 10];
+        x = ax * u + bx * v; y = ay * u + by * v;
+        z = side * depthZ * Math.max(0, 1 - u - v) + gauss() * 0.01;
+        inten = 0.045; sz = 0.030;
+      }
+      pos.set([x, y, z], i * 3);
+      pick(mode < 0.74 ? [['#fff9ea', 3], ['#ffe196', 2]] : [['#f7c365', 3], ['#ffe4a6', 2]]).toArray(c, i * 3);
+      p.set([sz, inten * GAIN, rnd() * 6.28, rnd()], i * 4);
+    }
+    starBodyObjs.push(makePoints(geo({ position: [pos, 3], aColor: [c, 3], aP: [p, 4] }), pointsMat({ TWINKLE: 1 }), starGroup));
+  }
+}
+
+/* ---------- 地面镜面光池（随树型切换：暖金涟漪 / 六芒冰阵 / 双旋星湖） ---------- */
 const haloGroup = new THREE.Group(); scene.add(haloGroup);
 const haloMat = pointsMat({ TWINKLE: 1 });
-{
+let haloPts = null;
+
+function buildHalo(styleId = 'classic') {
   const N = HALO_N, pos = new Float32Array(N * 3), c = new Float32Array(N * 3), p = new Float32Array(N * 4);
-  for (let i = 0; i < N; i++) {
-    const rKind = rnd();
-    let r, inten;
-    if (rKind < 0.48) { r = 2.6 + gauss() * 0.62; inten = 0.24; }
-    else if (rKind < 0.74) { r = 5.1 + gauss() * 0.5; inten = 0.12; }
-    else { r = -Math.log(1 - rnd() * 0.96) * 1.8; inten = 0.16; }
-    r = Math.max(0.15, r);
-    const a = rnd() * Math.PI * 2;
-    pos.set([Math.cos(a) * r, 0.015 + gauss() * 0.015, Math.sin(a) * r], i * 3);
-    pick([['#ffcf8c', 4], ['#ff9aa8', 2], ['#fff0dc', 2], ['#b8607e', 1]]).toArray(c, i * 3);
-    p.set([0.028 + 0.022 * rnd(), inten * GAIN / (1 + r * 0.28), rnd() * 6.28, rnd()], i * 4);
+  if (styleId === 'crystal') {
+    const pal = [['#94f2ff', 4], ['#ffffff', 3], ['#5ac2ff', 2], ['#c898ff', 2]];
+    for (let i = 0; i < N; i++) {
+      const m = rnd();
+      let x, z, r, inten;
+      if (m < 0.42) {
+        // 6 道冰晶雪花放射芒线
+        const spoke = Math.floor(rnd() * 6);
+        const a = spoke * Math.PI / 3 + gauss() * 0.035;
+        r = 0.4 + rnd() * 5.6;
+        x = Math.cos(a) * r; z = Math.sin(a) * r; inten = 0.24;
+      } else if (m < 0.72) {
+        // 六边形霜晶阵框
+        const seg = Math.floor(rnd() * 6), f = rnd();
+        const RHex = rnd() < 0.55 ? 3.2 : 5.2;
+        const a0 = seg * Math.PI / 3, a1 = (seg + 1) * Math.PI / 3;
+        x = (Math.cos(a0) * (1 - f) + Math.cos(a1) * f) * RHex + gauss() * 0.08;
+        z = (Math.sin(a0) * (1 - f) + Math.sin(a1) * f) * RHex + gauss() * 0.08;
+        r = Math.hypot(x, z); inten = 0.20;
+      } else {
+        r = Math.max(0.15, -Math.log(1 - rnd() * 0.96) * 1.9);
+        const a = rnd() * Math.PI * 2;
+        x = Math.cos(a) * r; z = Math.sin(a) * r; inten = 0.16;
+      }
+      pos.set([x, 0.015 + gauss() * 0.015, z], i * 3);
+      pick(pal).toArray(c, i * 3);
+      p.set([0.028 + 0.022 * rnd(), inten * GAIN / (1 + r * 0.25), rnd() * 6.28, rnd()], i * 4);
+    }
+  } else if (styleId === 'sakura') {
+    const pal = [['#ff98c8', 4], ['#ffe0a4', 3], ['#fff2f9', 2], ['#c896ff', 2]];
+    for (let i = 0; i < N; i++) {
+      const m = rnd();
+      let x, z, r, inten;
+      if (m < 0.62) {
+        // 地上双旋星河旋涡倒影
+        const arm = i % 2;
+        const t = rnd();
+        r = 0.35 + t * 5.6;
+        const a = arm * Math.PI + t * 4.4 + gauss() * (0.20 + 0.14 * t);
+        x = Math.cos(a) * r; z = Math.sin(a) * r; inten = 0.24;
+      } else {
+        r = Math.max(0.15, (rnd() < 0.5 ? 2.9 + gauss() * 0.65 : -Math.log(1 - rnd() * 0.96) * 1.85));
+        const a = rnd() * Math.PI * 2;
+        x = Math.cos(a) * r; z = Math.sin(a) * r; inten = 0.15;
+      }
+      pos.set([x, 0.015 + gauss() * 0.015, z], i * 3);
+      pick(pal).toArray(c, i * 3);
+      p.set([0.028 + 0.022 * rnd(), inten * GAIN / (1 + r * 0.26), rnd() * 6.28, rnd()], i * 4);
+    }
+  } else {
+    for (let i = 0; i < N; i++) {
+      const rKind = rnd();
+      let r, inten;
+      if (rKind < 0.48) { r = 2.6 + gauss() * 0.62; inten = 0.24; }
+      else if (rKind < 0.74) { r = 5.1 + gauss() * 0.5; inten = 0.12; }
+      else { r = -Math.log(1 - rnd() * 0.96) * 1.8; inten = 0.16; }
+      r = Math.max(0.15, r);
+      const a = rnd() * Math.PI * 2;
+      pos.set([Math.cos(a) * r, 0.015 + gauss() * 0.015, Math.sin(a) * r], i * 3);
+      pick([['#ffcf8c', 4], ['#ff9aa8', 2], ['#fff0dc', 2], ['#b8607e', 1]]).toArray(c, i * 3);
+      p.set([0.028 + 0.022 * rnd(), inten * GAIN / (1 + r * 0.28), rnd() * 6.28, rnd()], i * 4);
+    }
   }
-  makePoints(geo({ position: [pos, 3], aColor: [c, 3], aP: [p, 4] }), haloMat, haloGroup);
+  return makePoints(geo({ position: [pos, 3], aColor: [c, 3], aP: [p, 4] }), haloMat, haloGroup);
 }
+
+const poolTextures = {
+  classic: radialTex(TREE_STYLES.classic.poolStops),
+  crystal: radialTex(TREE_STYLES.crystal.poolStops),
+  sakura:  radialTex(TREE_STYLES.sakura.poolStops)
+};
 const pool = new THREE.Mesh(
   new THREE.PlaneGeometry(15, 15),
   new THREE.MeshBasicMaterial({
-    map: radialTex([
-      [0, 'rgba(255,190,140,.72)'], [0.22, 'rgba(220,105,115,.26)'],
-      [0.52, 'rgba(130,52,98,.07)'], [1, 'rgba(0,0,0,0)']
-    ]),
+    map: poolTextures.classic,
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0
   })
 );
 pool.rotation.x = -Math.PI / 2; scene.add(pool);
 
-/* ---------- 绕树三股银金流光（纯圆星核 + 渐细流光尾羽 + 真实逸散乱动且一闪一闪的星尘粒子！） ---------- */
+/* ---------- 绕树三股流光（动态色板 + 纯圆星核 + 渐细流光尾羽 + 真实逸散乱动且一闪一闪的星尘粒子！） ---------- */
 const TRAIL_N_PATHS = 3;
 const TRAIL_VS = /* glsl */`
   attribute vec3 aO; // x=id(0..2), y=phaseOffset(0..1), z=seed
   uniform float uTime, uScale, uFade;
+  uniform vec3 uColA, uColB;
   varying vec3 vC; varying float vA;
   vec3 h3(float n){ return fract(sin(vec3(n, n+1.3, n+2.7) * 43758.5453)) - .5; }
   vec3 trailHeadPos(float id, float t) {
@@ -2357,7 +3084,7 @@ const TRAIL_VS = /* glsl */`
     float ps = szBase * uScale / max(-mv.z, 0.1);
     if(ps < 1.35){ a *= ps*ps/1.82; ps = 1.35; }
     gl_PointSize = ps; vA = a;
-    vC = mix(vec3(1.0, 0.99, 0.96), mix(vec3(1.0, 0.80, 0.44), vec3(1.0, 0.62, 0.72), step(0.75, fract(seed * 9.1))), pow(age, 0.55));
+    vC = mix(vec3(1.0, 0.99, 0.98), mix(uColA, uColB, step(0.65, fract(seed * 9.1))), pow(age, 0.55));
   }`;
 const SHARP_FS = /* glsl */`
   varying vec3 vC; varying float vA;
@@ -2367,7 +3094,10 @@ const SHARP_FS = /* glsl */`
     float edge = smoothstep(.25, .16, d2);
     gl_FragColor = vec4(vC * vA * exp(-d2 * 30.) * edge, 1.);
   }`;
-const trailMat = pointsMat({}, TRAIL_VS, SHARP_FS);
+const trailMat = pointsMat({}, TRAIL_VS, SHARP_FS, {
+  uColA: { value: new THREE.Vector3(...TREE_STYLES.classic.trailColA) },
+  uColB: { value: new THREE.Vector3(...TREE_STYLES.classic.trailColB) }
+});
 {
   const M = 1100, N = TRAIL_N_PATHS * M, o = new Float32Array(N * 3);
   for (let t = 0; t < TRAIL_N_PATHS; t++) for (let j = 0; j < M; j++) o.set([t, j / M, rnd() * 200], (t * M + j) * 3);
@@ -2408,6 +3138,7 @@ const TRAIL_PLUME_VS = /* glsl */`
     vVis = uFade * mix(1.0, 0.16, back);
   }`;
 const TRAIL_PLUME_FS = /* glsl */`
+  uniform vec3 uCol;
   varying float vU, vSide, vVis;
   void main() {
     if (vVis <= 0.002) discard;
@@ -2416,14 +3147,14 @@ const TRAIL_PLUME_FS = /* glsl */`
     float crossFade = exp(-vSide * vSide * 5.2) * smoothstep(1.0, 0.50, av);
     float alongFade = smoothstep(0.0, 0.03, vU) * pow(1.0 - vU, 1.65);
     float hotCore = exp(-vSide * vSide * 18.0) * pow(1.0 - vU, 2.2);
-    vec3 col = mix(vec3(1.0, 0.80, 0.48), vec3(1.0, 0.99, 0.95), clamp(hotCore * 0.85 + (1.0 - vU) * 0.40, 0.0, 0.95));
+    vec3 col = mix(uCol, vec3(1.0, 0.99, 0.97), clamp(hotCore * 0.85 + (1.0 - vU) * 0.40, 0.0, 0.95));
     float intensity = (0.42 * crossFade * alongFade + 0.30 * hotCore * alongFade) * vVis;
     gl_FragColor = vec4(min(col * intensity, vec3(0.68)), 1.0);
   }`;
 const trailPlumeMat = new THREE.ShaderMaterial({
   vertexShader: TRAIL_PLUME_VS,
   fragmentShader: TRAIL_PLUME_FS,
-  uniforms: { uTime: U.uTime, uFade: { value: 0 } },
+  uniforms: { uTime: U.uTime, uFade: { value: 0 }, uCol: { value: new THREE.Vector3(...TREE_STYLES.classic.trailPlumeCol) } },
   transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending
 });
 {
@@ -2449,13 +3180,6 @@ const trailPlumeMat = new THREE.ShaderMaterial({
 const trailHeads = Array.from({ length: TRAIL_N_PATHS }, () => makeRoundOrb(0.88, 0xffe4ad));
 
 /* ---------- 开场三彗星旋涡（与贺卡幻化星流 1:1 像素坐标精准衔接！） ---------- */
-const COMET_COLS = [
-  new THREE.Vector3(.76, .88, 1.0),
-  new THREE.Vector3(1.0, .78, .32),
-  new THREE.Vector3(1.0, .18, .42)
-];
-const COMET_HEX = ['#d8f0ff', '#ffd87a', '#ff4570'];
-const COMET_RGB = ['216,240,255', '255,216,122', '255,69,112'];
 const COMET_RAD = 5.85;
 const COMET_ANG0 = 0.5236; // +30° -> 9:16 竖屏内完美对称三角（右上、左上、正下），零出屏！
 const _cometVec = new THREE.Vector3();
@@ -2689,19 +3413,83 @@ const fwMat = pointsMat({}, FW_VS, SHARP_FS, fwU);
 const fwFlashes = Array.from({ length: FW }, () => { const s = makeSprite(glowTex, 1.8); scene.add(s); return s; });
 const fwLaunchFired = new Array(FW).fill(false);
 const fwBurstFired  = new Array(FW).fill(false);
-const FW_COLORS = [
-  ['#fff5d6', '#ffae4e'], ['#ffffff', '#ffd6a5'], ['#ff9cc6', '#ff5280'],
-  ['#d8fff4', '#7ed4ff'], ['#ffe8b8', '#ff8c70']
-];
 function launchFw(i, now) {
   const side = i % 2 ? 1 : -1;
   fwU.uFw.value[i].set(side * (2.6 + rnd() * 3.1), 10.6 + rnd() * 4.4, -5.5 - rnd() * 5.5, now + rnd() * 1.3);
-  const [a, b] = FW_COLORS[Math.floor(rnd() * FW_COLORS.length)];
+  const [a, b] = activeFwColors[Math.floor(rnd() * activeFwColors.length)];
   const ca = col(a), cb = col(b);
   fwU.uC1.value[i].set(ca.r, ca.g, ca.b); fwU.uC2.value[i].set(cb.r, cb.g, cb.b);
   fwLaunchFired[i] = false;
   fwBurstFired[i] = false;
 }
+
+/* ---------- 热切换 3 款创意 3D 圣诞树（按需重构并干净释放旧 GPU 缓冲，零显存堆积！） ---------- */
+function applyTreeStyle(styleId, syncBg = false) {
+  const st = TREE_STYLES[styleId] || TREE_STYLES.classic;
+  activeTreeStyle = st.id;
+
+  // 1) 更新共享彗星 / 螺旋 / 绕树流光 / 烟花 / 书法色板
+  for (let i = 0; i < 3; i++) {
+    const [r, g, b] = st.cometVecs[i];
+    COMET_COLS[i].set(r, g, b);
+    COMET_HEX[i] = st.cometHex[i];
+    COMET_RGB[i] = st.cometRgb[i];
+    cometHeadSprites[i].material.uniforms.uColor.value.set(st.cometHex[i]);
+    helixHeadSprites[i].material.uniforms.uColor.value.set(st.cometHex[i]);
+  }
+  trailMat.uniforms.uColA.value.set(...st.trailColA);
+  trailMat.uniforms.uColB.value.set(...st.trailColB);
+  trailPlumeMat.uniforms.uCol.value.set(...st.trailPlumeCol);
+  trailHeads.forEach(sp => sp.material.uniforms.uColor.value.setHex(st.trailHeadHex));
+  anamorphicFlash.material.color.setHex(st.flashTint);
+  starGlow.material.color.setHex(st.starGlowTint);
+  starCoreFlare.material.color.setHex(st.starFlareTint);
+  pool.material.map = poolTextures[st.id];
+  pool.material.needsUpdate = true;
+  activeFwColors = st.fwColors;
+
+  const gEl = document.getElementById('greet');
+  if (gEl) gEl.dataset.treeStyle = st.id;
+
+  // 2) 若构型变化，安全释放旧 3D 粒子缓冲并构建新树型、新丝带、新树顶雕塑与新光池！
+  if (builtTreeStyle !== st.id) {
+    const prevAssemble = tree ? tree.material.uniforms.uAssemble.value : -1;
+    if (tree) {
+      treeGroup.remove(tree);
+      tree.geometry.dispose();
+      tree.material.dispose();
+      tree = null;
+    }
+    if (ribbonPts) {
+      treeGroup.remove(ribbonPts);
+      ribbonPts.geometry.dispose();
+      ribbonPts = null;
+    }
+    if (haloPts) {
+      haloGroup.remove(haloPts);
+      haloPts.geometry.dispose();
+      haloPts = null;
+    }
+    tree = buildTree(st.id);
+    tree.material.uniforms.uAssemble.value = prevAssemble;
+    ribbonPts = buildRibbon(st.id);
+    buildStarTopper(st.id);
+    haloPts = buildHalo(st.id);
+    builtTreeStyle = st.id;
+  }
+
+  // 3) 同步首页选择态 UI
+  const lbl = document.getElementById('treeStyleLabel');
+  if (lbl) lbl.textContent = st.name;
+  document.querySelectorAll('#treeStyleGrid .style-opt').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.treeStyle === st.id);
+  });
+
+  if (syncBg && !qs.has('bg')) {
+    switchBackgroundTo(st.defaultBg, false);
+  }
+}
+applyTreeStyle('classic', false);
 
 /* ---------- 收紧 Bloom：粒子本身清透高亮，杜绝浑浊大雾光晕 ---------- */
 const composer = new EffectComposer(renderer);
@@ -2756,14 +3544,155 @@ const greetEl = document.getElementById('greet');
 const recBadge = document.getElementById('recBadge');
 const recText = document.getElementById('recText');
 
-// 加载写实纸张、实拍火漆、格纹内衬与手绘卡片材质（告别塑料渐变矢量！）
-const cardCoverImg = new Image(); cardCoverImg.src = 'media/card_cover_print.jpg';
-const cardWreathImg = new Image(); cardWreathImg.src = 'media/card_wreath.jpg';
-const cardRightImg = new Image(); cardRightImg.src = 'media/card_right_paper.jpg';
-const envPineImg = new Image(); envPineImg.src = 'media/env_paper_pine.jpg';
-const envTartanImg = new Image(); envTartanImg.src = 'media/env_liner_tartan.jpg';
-const waxSealImg = new Image(); waxSealImg.src = 'media/wax_seal_real.png';
-const tableLinenImg = new Image(); tableLinenImg.src = 'media/table_linen.jpg';
+// 3 套高定手工写实贺卡材质注册表（零塑料渐变矢量，全套棉纸/宣纸 + 专属内衬 + 实拍火漆 + 桌台）
+const CARD_STYLES = {
+  classic: {
+    id: 'classic',
+    name: '经典松林',
+    stampHtml: '❄ DEC 25<br>NORTH POLE',
+    waxIcon: '❄',
+    assets: {
+      cover: 'media/card_cover_print.jpg',
+      left: 'media/card_wreath.jpg',
+      right: 'media/card_right_paper.jpg',
+      envPaper: 'media/env_paper_pine.jpg',
+      envLiner: 'media/env_liner_tartan.jpg',
+      wax: 'media/wax_seal_real.png',
+      table: 'media/table_linen.jpg'
+    },
+    palette: {
+      tableFallback: '#181414',
+      envShadowFill: '#142a21',
+      envFlapOpenFill: '#1b382c',
+      envLeftFill: '#204033',
+      envRightFill: '#1b372c',
+      envBotFill: '#1f3e32',
+      envTopFill: '#214235',
+      envRimStroke: 'rgba(215,232,220,0.14)',
+      cardPaperFallback: '#f3eadb',
+      rightPaperFallback: '#f5ebd8',
+      inkTo: '#36271f',
+      inkBody: '#46352b',
+      inkFrom: '#5e2324',
+      inkDate: 'rgba(115,92,72,0.58)',
+      waxSparkA: '255,226,158',
+      waxSparkB: '210,64,58',
+      bokehA: '255,216,142',
+      bokehB: '180,70,76'
+    }
+  },
+  nordic: {
+    id: 'nordic',
+    name: '极夜星霜',
+    stampHtml: '✦ DEC 25<br>AURORA',
+    waxIcon: '✦',
+    assets: {
+      cover: 'media/card_nordic_cover.jpg',
+      left: 'media/card_nordic_left.jpg',
+      right: 'media/card_nordic_right.jpg',
+      envPaper: 'media/env_paper_midnight.jpg',
+      envLiner: 'media/env_liner_celestial.jpg',
+      wax: 'media/wax_seal_gold.png',
+      table: 'media/table_midnight.jpg'
+    },
+    palette: {
+      tableFallback: '#0c1421',
+      envShadowFill: '#0e1b30',
+      envFlapOpenFill: '#142642',
+      envLeftFill: '#182d4d',
+      envRightFill: '#13243f',
+      envBotFill: '#162a47',
+      envTopFill: '#193052',
+      envRimStroke: 'rgba(198,220,248,0.16)',
+      cardPaperFallback: '#eef1f4',
+      rightPaperFallback: '#f1f3f5',
+      inkTo: '#1c2b42',
+      inkBody: '#2b3b52',
+      inkFrom: '#234a78',
+      inkDate: 'rgba(72,96,128,0.62)',
+      waxSparkA: '255,235,176',
+      waxSparkB: '158,214,255',
+      bokehA: '156,216,255',
+      bokehB: '248,218,154'
+    }
+  },
+  oriental: {
+    id: 'oriental',
+    name: '绯红雪韵',
+    stampHtml: '冬梅 · 腊月<br>岁寒清供',
+    waxIcon: '❀',
+    assets: {
+      cover: 'media/card_oriental_cover.jpg',
+      left: 'media/card_oriental_left.jpg',
+      right: 'media/card_oriental_right.jpg',
+      envPaper: 'media/env_paper_cinnabar.jpg',
+      envLiner: 'media/env_liner_goldleaf.jpg',
+      wax: 'media/wax_seal_jade.png',
+      table: 'media/table_ebony.jpg'
+    },
+    palette: {
+      tableFallback: '#1a1110',
+      envShadowFill: '#471313',
+      envFlapOpenFill: '#5c1919',
+      envLeftFill: '#742222',
+      envRightFill: '#5e1a1a',
+      envBotFill: '#6e2020',
+      envTopFill: '#782424',
+      envRimStroke: 'rgba(246,214,158,0.18)',
+      cardPaperFallback: '#f4ecd8',
+      rightPaperFallback: '#f5efe0',
+      inkTo: '#2c1c1a',
+      inkBody: '#3e2925',
+      inkFrom: '#961e20',
+      inkDate: 'rgba(128,88,68,0.62)',
+      waxSparkA: '255,222,138',
+      waxSparkB: '82,196,154',
+      bokehA: '255,204,122',
+      bokehB: '215,72,62'
+    }
+  }
+};
+
+let activeCardStyle = 'classic';
+const cardImgCache = {};
+function ensureCardSuiteImages(styleId) {
+  const st = CARD_STYLES[styleId] || CARD_STYLES.classic;
+  if (cardImgCache[st.id]) return cardImgCache[st.id];
+  const bundle = {};
+  for (const [k, src] of Object.entries(st.assets)) {
+    const img = new Image();
+    img.src = src;
+    bundle[k] = img;
+  }
+  cardImgCache[st.id] = bundle;
+  return bundle;
+}
+function getActiveCardBundle() {
+  const st = CARD_STYLES[activeCardStyle] || CARD_STYLES.classic;
+  return { style: st, imgs: ensureCardSuiteImages(st.id), pal: st.palette };
+}
+function applyCardStyle(styleId) {
+  const st = CARD_STYLES[styleId] || CARD_STYLES.classic;
+  activeCardStyle = st.id;
+  ensureCardSuiteImages(st.id);
+  const paperMini = document.getElementById('paperMini');
+  if (paperMini) paperMini.dataset.cardStyle = st.id;
+  const miniStamp = document.getElementById('miniStamp');
+  if (miniStamp) miniStamp.innerHTML = st.stampHtml;
+  const miniWaxBadge = document.getElementById('miniWaxBadge');
+  if (miniWaxBadge) miniWaxBadge.textContent = st.waxIcon;
+  const lbl = document.getElementById('cardStyleLabel');
+  if (lbl) lbl.textContent = st.name;
+  document.querySelectorAll('#cardStyleGrid .style-opt').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.cardStyle === st.id);
+  });
+}
+applyCardStyle('classic');
+// 后台预热另外两套贺卡贴图，切换样式零闪烁
+setTimeout(() => {
+  ensureCardSuiteImages('nordic');
+  ensureCardSuiteImages('oriental');
+}, 1200);
 
 function syncIntroCanvasSize() {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -2865,22 +3794,23 @@ function wrapLines(ctx, text, maxW) {
   return out;
 }
 
-// 绘制右内页真实象牙手工棉纸（使用与左页同源纸纹与压印金框的 card_right_paper.jpg）+ 手写墨水文字
+// 绘制右内页真实手工棉纸/宣纸（使用与当前贺卡同源的纸纹与压印金框）+ 手写墨水文字
 function drawRightCardPage(ctx, x, y, w, h, textAlpha) {
+  const { imgs, pal } = getActiveCardBundle();
   ctx.save();
-  if (cardRightImg.complete && cardRightImg.naturalWidth > 0) {
-    ctx.drawImage(cardRightImg, x, y, w, h);
+  if (imgs.right.complete && imgs.right.naturalWidth > 0) {
+    ctx.drawImage(imgs.right, x, y, w, h);
   } else {
-    ctx.fillStyle = '#f5ebd8';
+    ctx.fillStyle = pal.rightPaperFallback;
     ctx.fillRect(x, y, w, h);
   }
 
   // 真实书脊中缝环境光遮蔽（AO）与柔和受光过渡
   const spine = ctx.createLinearGradient(x, 0, x + w * 0.16, 0);
-  spine.addColorStop(0, 'rgba(52,34,20,0.28)');
-  spine.addColorStop(0.28, 'rgba(72,48,30,0.10)');
-  spine.addColorStop(0.65, 'rgba(72,48,30,0.02)');
-  spine.addColorStop(1, 'rgba(72,48,30,0)');
+  spine.addColorStop(0, 'rgba(38,26,18,0.28)');
+  spine.addColorStop(0.28, 'rgba(56,40,28,0.10)');
+  spine.addColorStop(0.65, 'rgba(56,40,28,0.02)');
+  spine.addColorStop(1, 'rgba(56,40,28,0)');
   ctx.fillStyle = spine;
   ctx.fillRect(x, y, w * 0.16, h);
 
@@ -2892,7 +3822,7 @@ function drawRightCardPage(ctx, x, y, w, h, textAlpha) {
     const tx = x + padL, maxW = w - padL - padR;
 
     ctx.globalAlpha = clamp01(textAlpha);
-    ctx.fillStyle = '#36271f';
+    ctx.fillStyle = pal.inkTo;
     ctx.textBaseline = 'top';
     ctx.textAlign = 'left';
 
@@ -2906,7 +3836,7 @@ function drawRightCardPage(ctx, x, y, w, h, textAlpha) {
     const bodySize = Math.round(w * 0.064 * sc);
     const lineH = bodySize * (sc < 0.95 ? 1.48 : 1.62);
     ctx.font = `${bodySize}px "Long Cang", "Ma Shan Zheng", KaiTi, cursive`;
-    ctx.fillStyle = '#46352b';
+    ctx.fillStyle = pal.inkBody;
     const bodyLines = wrapLines(ctx, d.body, maxW);
     const footerH = h * 0.145;
     const availTop = curY + h * 0.036;
@@ -2921,23 +3851,24 @@ function drawRightCardPage(ctx, x, y, w, h, textAlpha) {
     ctx.textAlign = 'right';
     const fromSize = Math.round(w * 0.066);
     const dateSize = Math.round(w * 0.035);
-    ctx.fillStyle = '#5e2324';
+    ctx.fillStyle = pal.inkFrom;
     ctx.font = `${fromSize}px "Long Cang", "Ma Shan Zheng", KaiTi, cursive`;
     ctx.fillText(d.from, x + w - padR, y + h - padB - fromSize - dateSize - 4);
-    ctx.fillStyle = 'rgba(115,92,72,0.58)';
+    ctx.fillStyle = pal.inkDate;
     ctx.font = `${dateSize}px "Noto Serif SC", Georgia, serif`;
     ctx.fillText(d.date, x + w - padR, y + h - padB - dateSize);
   }
   ctx.restore();
 }
 
-// 绘制装裱于厚象牙棉纸上的复古圣诞封面（含纸边物理微亮边缘与柔和漫反射高光）
+// 绘制装裱于厚手工棉纸上的高定圣诞封面（含纸边物理微亮边缘与柔和漫反射高光）
 function drawCardCoverFace(ctx, x, y, w, h, sheenPhase = -1) {
+  const { imgs, pal } = getActiveCardBundle();
   ctx.save();
-  if (cardCoverImg.complete && cardCoverImg.naturalWidth > 0) {
-    ctx.drawImage(cardCoverImg, x, y, w, h);
+  if (imgs.cover.complete && imgs.cover.naturalWidth > 0) {
+    ctx.drawImage(imgs.cover, x, y, w, h);
   } else {
-    ctx.fillStyle = '#f3eadb'; ctx.fillRect(x, y, w, h);
+    ctx.fillStyle = pal.cardPaperFallback; ctx.fillRect(x, y, w, h);
   }
   if (sheenPhase >= 0 && sheenPhase <= 1) {
     ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
@@ -2950,45 +3881,47 @@ function drawCardCoverFace(ctx, x, y, w, h, sheenPhase = -1) {
     ctx.fillRect(x, y, w, h);
   }
   // 真实厚纸卡微弱上/左受光边与下/右背光边（非塑料黄框）
-  ctx.strokeStyle = 'rgba(255,252,244,0.45)';
+  ctx.strokeStyle = 'rgba(255,252,244,0.42)';
   ctx.lineWidth = 1;
   ctx.beginPath(); ctx.moveTo(x + 0.5, y + h); ctx.lineTo(x + 0.5, y + 0.5); ctx.lineTo(x + w, y + 0.5); ctx.stroke();
-  ctx.strokeStyle = 'rgba(42,28,18,0.24)';
+  ctx.strokeStyle = 'rgba(42,28,18,0.26)';
   ctx.beginPath(); ctx.moveTo(x + w - 0.5, y); ctx.lineTo(x + w - 0.5, y + h - 0.5); ctx.lineTo(x, y + h - 0.5); ctx.stroke();
   ctx.restore();
 }
 
-// 绘制左内页冬青花环（与真实书脊 AO 阴影）
+// 绘制左内页插画（与真实书脊 AO 阴影）
 function drawLeftWreathFace(ctx, x, y, w, h) {
+  const { imgs, pal } = getActiveCardBundle();
   ctx.save();
-  if (cardWreathImg.complete && cardWreathImg.naturalWidth > 0) {
-    ctx.drawImage(cardWreathImg, x, y, w, h);
+  if (imgs.left.complete && imgs.left.naturalWidth > 0) {
+    ctx.drawImage(imgs.left, x, y, w, h);
   } else {
-    ctx.fillStyle = '#f5ebd8'; ctx.fillRect(x, y, w, h);
+    ctx.fillStyle = pal.rightPaperFallback; ctx.fillRect(x, y, w, h);
   }
   const spine = ctx.createLinearGradient(x + w, 0, x + w * 0.84, 0);
-  spine.addColorStop(0, 'rgba(52,34,20,0.28)');
-  spine.addColorStop(0.35, 'rgba(72,48,30,0.10)');
-  spine.addColorStop(1, 'rgba(72,48,30,0)');
+  spine.addColorStop(0, 'rgba(38,26,18,0.28)');
+  spine.addColorStop(0.35, 'rgba(56,40,28,0.10)');
+  spine.addColorStop(1, 'rgba(56,40,28,0)');
   ctx.fillStyle = spine;
   ctx.fillRect(x + w * 0.84, y, w * 0.16, h);
   ctx.restore();
 }
 
-// 辅助：用真实松绿手工棉纸贴图填充任意折页裁切区，并叠加自然定向漫反射明暗
-function fillPineCotton(ctx, x, y, w, h, shadeColor, flipTex = false) {
-  if (envPineImg.complete && envPineImg.naturalWidth > 0) {
+// 辅助：用当前贺卡的真实手工棉纸/洒金宣纸贴图填充任意折页裁切区
+function fillEnvelopeCotton(ctx, x, y, w, h, shadeColor, flipTex = false) {
+  const { imgs, pal } = getActiveCardBundle();
+  if (imgs.envPaper.complete && imgs.envPaper.naturalWidth > 0) {
     ctx.save();
     if (flipTex) {
       ctx.translate(x + w, y);
       ctx.scale(-1, 1);
-      ctx.drawImage(envPineImg, 0, 0, w, h);
+      ctx.drawImage(imgs.envPaper, 0, 0, w, h);
     } else {
-      ctx.drawImage(envPineImg, x, y, w, h);
+      ctx.drawImage(imgs.envPaper, x, y, w, h);
     }
     ctx.restore();
   } else {
-    ctx.fillStyle = '#214235';
+    ctx.fillStyle = pal.envTopFill;
     ctx.fillRect(x, y, w, h);
   }
   if (shadeColor) {
@@ -2997,22 +3930,23 @@ function fillPineCotton(ctx, x, y, w, h, shadeColor, flipTex = false) {
   }
 }
 
-// 绘制写实高定手工松绿棉纸信封 + 复古英伦圣诞格纹内衬 + 实拍深红雪花融蜡火漆（零塑料渐变线！）
+// 绘制写实高定手工棉纸信封 + 专属内衬 + 实拍融蜡火漆（动态适配 3 款高定贺卡！）
 function drawVelvetEnvelope(ctx, cx, cy, ew, eh, flapProgress, waxCrack, envAlpha, cardInsideCb) {
   if (envAlpha <= 0.005) return;
+  const { imgs, pal } = getActiveCardBundle();
   const ex = cx - ew / 2, ey = cy - eh / 2;
   const flapDepth = eh * 0.54;
   ctx.save();
   ctx.globalAlpha = envAlpha;
 
-  // 1) 双层真实物理桌台投影（柔和漫射大影 + 贴边紧致接触阴影，上限保护保证 1080p 60fps 丝滑）
+  // 1) 双层真实物理桌台投影（柔和漫射大影 + 贴边紧致接触阴影）
   ctx.save();
   ctx.shadowColor = 'rgba(0,0,0,0.58)';
   ctx.shadowBlur = Math.min(34, ew * 0.14);
   ctx.shadowOffsetX = ew * 0.018;
   ctx.shadowOffsetY = eh * 0.045;
   drawRoundedRect(ctx, ex + 2, ey + 2, ew - 4, eh - 4, ew * 0.012);
-  ctx.fillStyle = '#142a21';
+  ctx.fillStyle = pal.envShadowFill;
   ctx.fill();
   ctx.shadowColor = 'rgba(0,0,0,0.68)';
   ctx.shadowBlur = Math.min(14, ew * 0.032);
@@ -3021,30 +3955,28 @@ function drawVelvetEnvelope(ctx, cx, cy, ew, eh, flapProgress, waxCrack, envAlph
   ctx.fill();
   ctx.restore();
 
-  // 2) 信封内腔背板：四周留出 3% 真实松绿棉纸折边 + 内部裱贴英伦复古圣诞格纹棉纸内衬！
+  // 2) 信封内腔背板：四周留出 3% 真实手工棉纸折边 + 内部裱贴专属定制内衬！
   ctx.save();
   drawRoundedRect(ctx, ex, ey, ew, eh, ew * 0.012);
   ctx.clip();
-  fillPineCotton(ctx, ex, ey, ew, eh, 'rgba(0,0,0,0.18)', false);
+  fillEnvelopeCotton(ctx, ex, ey, ew, eh, 'rgba(0,0,0,0.18)', false);
   const inset = ew * 0.028;
-  if (envTartanImg.complete && envTartanImg.naturalWidth > 0) {
-    ctx.drawImage(envTartanImg, ex + inset, ey + inset * 0.5, ew - inset * 2, ew - inset * 2);
+  if (imgs.envLiner.complete && imgs.envLiner.naturalWidth > 0) {
+    ctx.drawImage(imgs.envLiner, ex + inset, ey + inset * 0.5, ew - inset * 2, ew - inset * 2);
   }
-  // 袋腔内部顶部阴影增加立体纵深
   const cavSh = ctx.createLinearGradient(0, ey, 0, ey + eh * 0.45);
-  cavSh.addColorStop(0, 'rgba(10,16,12,0.34)');
-  cavSh.addColorStop(0.5, 'rgba(10,16,12,0.08)');
-  cavSh.addColorStop(1, 'rgba(10,16,12,0.22)');
+  cavSh.addColorStop(0, 'rgba(10,12,16,0.34)');
+  cavSh.addColorStop(0.5, 'rgba(10,12,16,0.08)');
+  cavSh.addColorStop(1, 'rgba(10,12,16,0.22)');
   ctx.fillStyle = cavSh;
   ctx.fillRect(ex, ey, ew, eh * 0.55);
   ctx.restore();
 
-  // 3) 若翻盖已掀过 90°（flapProgress > 0.5），画出向上舒展的厚松绿棉纸顶盖 + 内嵌复古圣诞格纹内衬！
+  // 3) 若翻盖已掀过 90°（flapProgress > 0.5），画出向上舒展的厚手工纸顶盖 + 内嵌专属内衬！
   if (flapProgress > 0.5) {
     const k = (flapProgress - 0.5) * 2;
     const tipY = ey - flapDepth * Math.sin(k * Math.PI * 0.5);
     ctx.save();
-    // 掀开盖板投影到桌面
     ctx.shadowColor = 'rgba(0,0,0,0.42)';
     ctx.shadowBlur = ew * 0.09;
     ctx.shadowOffsetY = ew * 0.018;
@@ -3054,13 +3986,11 @@ function drawVelvetEnvelope(ctx, cx, cy, ew, eh, flapProgress, waxCrack, envAlph
     ctx.lineTo(cx + ew * 0.055, tipY + flapDepth * 0.085);
     ctx.quadraticCurveTo(cx, tipY, cx - ew * 0.055, tipY + flapDepth * 0.085);
     ctx.closePath();
-    ctx.fillStyle = '#1b382c';
+    ctx.fillStyle = pal.envFlapOpenFill;
     ctx.fill();
     ctx.shadowColor = 'transparent';
     ctx.clip();
-    // 先铺一层松绿手工棉纸当顶盖外围纸边
-    fillPineCotton(ctx, ex, tipY, ew, ey - tipY + 4, 'rgba(255,250,238,0.04)', true);
-    // 再按真实高定信封工艺：内缩约 3% 裱贴英伦复古圣诞格纹棉纸内衬！
+    fillEnvelopeCotton(ctx, ex, tipY, ew, ey - tipY + 4, 'rgba(255,250,238,0.04)', true);
     const pad = ew * 0.036;
     ctx.beginPath();
     ctx.moveTo(ex + pad, ey + 1);
@@ -3070,10 +4000,9 @@ function drawVelvetEnvelope(ctx, cx, cy, ew, eh, flapProgress, waxCrack, envAlph
     ctx.closePath();
     ctx.save();
     ctx.clip();
-    if (envTartanImg.complete && envTartanImg.naturalWidth > 0) {
-      ctx.drawImage(envTartanImg, ex, tipY, ew, ew);
+    if (imgs.envLiner.complete && imgs.envLiner.naturalWidth > 0) {
+      ctx.drawImage(imgs.envLiner, ex, tipY, ew, ew);
     }
-    // 顶部盖板自然弯折明暗（越靠近折痕略暗、顶部受光柔和）
     const bendSh = ctx.createLinearGradient(0, tipY, 0, ey);
     bendSh.addColorStop(0, 'rgba(255,250,235,0.06)');
     bendSh.addColorStop(0.75, 'rgba(15,12,10,0.04)');
@@ -3087,12 +4016,12 @@ function drawVelvetEnvelope(ctx, cx, cy, ew, eh, flapProgress, waxCrack, envAlph
   // 4) 卡片从内腔缓缓抽出
   if (cardInsideCb) cardInsideCb();
 
-  // 5) 信封正面折页（纯真实松绿手工棉纸 + 真实折缝投影 + 极细受光纸棱，零塑料黄边！）
+  // 5) 信封正面折页（纯真实手工棉纸 + 真实折缝投影 + 极细受光纸棱）
   ctx.save();
   drawRoundedRect(ctx, ex, ey, ew, eh, ew * 0.012);
   ctx.clip();
 
-  // 左折耳（略受左上暖光，微亮，带真实纸卡压叠阴影投射在卡片表面）
+  // 左折耳
   ctx.save();
   ctx.shadowColor = 'rgba(0,0,0,0.40)';
   ctx.shadowBlur = ew * 0.028;
@@ -3100,14 +4029,14 @@ function drawVelvetEnvelope(ctx, cx, cy, ew, eh, flapProgress, waxCrack, envAlph
   ctx.shadowOffsetY = ew * 0.006;
   ctx.beginPath();
   ctx.moveTo(ex - 2, ey - 2); ctx.lineTo(cx, cy + eh * 0.03); ctx.lineTo(ex - 2, ey + eh + 2); ctx.closePath();
-  ctx.fillStyle = '#204033';
+  ctx.fillStyle = pal.envLeftFill;
   ctx.fill();
   ctx.shadowColor = 'transparent';
   ctx.clip();
-  fillPineCotton(ctx, ex, ey, ew, eh, 'rgba(255,248,232,0.045)', false);
+  fillEnvelopeCotton(ctx, ex, ey, ew, eh, 'rgba(255,248,232,0.045)', false);
   ctx.restore();
 
-  // 右折耳（背光面略深，体现折纸立体感与压叠阴影）
+  // 右折耳
   ctx.save();
   ctx.shadowColor = 'rgba(0,0,0,0.42)';
   ctx.shadowBlur = ew * 0.030;
@@ -3115,14 +4044,14 @@ function drawVelvetEnvelope(ctx, cx, cy, ew, eh, flapProgress, waxCrack, envAlph
   ctx.shadowOffsetY = ew * 0.006;
   ctx.beginPath();
   ctx.moveTo(ex + ew + 2, ey - 2); ctx.lineTo(cx, cy + eh * 0.03); ctx.lineTo(ex + ew + 2, ey + eh + 2); ctx.closePath();
-  ctx.fillStyle = '#1b372c';
+  ctx.fillStyle = pal.envRightFill;
   ctx.fill();
   ctx.shadowColor = 'transparent';
   ctx.clip();
-  fillPineCotton(ctx, ex, ey, ew, eh, 'rgba(0,0,0,0.14)', true);
+  fillEnvelopeCotton(ctx, ex, ey, ew, eh, 'rgba(0,0,0,0.14)', true);
   ctx.restore();
 
-  // 底部正面大三角折片（带真实压叠阴影压在左右折耳之上）
+  // 底部正面大三角折片
   ctx.save();
   ctx.shadowColor = 'rgba(0,0,0,0.44)';
   ctx.shadowBlur = ew * 0.038;
@@ -3133,12 +4062,11 @@ function drawVelvetEnvelope(ctx, cx, cy, ew, eh, flapProgress, waxCrack, envAlph
   ctx.quadraticCurveTo(cx, cy - eh * 0.052, cx + ew * 0.065, cy - eh * 0.005);
   ctx.lineTo(ex + ew + 2, ey + eh + 2);
   ctx.closePath();
-  ctx.fillStyle = '#1f3e32';
+  ctx.fillStyle = pal.envBotFill;
   ctx.fill();
   ctx.shadowColor = 'transparent';
   ctx.clip();
-  fillPineCotton(ctx, ex, ey, ew, eh, 'rgba(255,248,230,0.025)', false);
-  // 下半自然漫射立体渐变
+  fillEnvelopeCotton(ctx, ex, ey, ew, eh, 'rgba(255,248,230,0.025)', false);
   const bShade = ctx.createLinearGradient(cx, cy - eh * 0.05, cx, ey + eh);
   bShade.addColorStop(0, 'rgba(255,250,235,0.05)');
   bShade.addColorStop(0.55, 'rgba(0,0,0,0)');
@@ -3147,8 +4075,8 @@ function drawVelvetEnvelope(ctx, cx, cy, ew, eh, flapProgress, waxCrack, envAlph
   ctx.fillRect(ex, cy - eh * 0.06, ew, eh * 0.62);
   ctx.restore();
 
-  // 真实折纸边极微弱的纸纤维受光高光（1px 半透明纸感高光，绝不是死板黄线）
-  ctx.strokeStyle = 'rgba(215,232,220,0.14)';
+  // 真实折纸边极微弱的纸纤维受光高光
+  ctx.strokeStyle = pal.envRimStroke;
   ctx.lineWidth = 1;
   ctx.beginPath();
   ctx.moveTo(ex + 1, ey + eh); ctx.lineTo(cx - ew * 0.065, cy - eh * 0.005);
@@ -3156,13 +4084,12 @@ function drawVelvetEnvelope(ctx, cx, cy, ew, eh, flapProgress, waxCrack, envAlph
   ctx.lineTo(ex + ew - 1, ey + eh);
   ctx.stroke();
 
-  // 外缘极细物理纸卡厚度高光（左上亮、右下暗）
-  ctx.strokeStyle = 'rgba(220,236,225,0.15)';
+  ctx.strokeStyle = pal.envRimStroke;
   ctx.lineWidth = 1;
   ctx.beginPath(); ctx.moveTo(ex + 0.5, ey + eh); ctx.lineTo(ex + 0.5, ey + 0.5); ctx.lineTo(ex + ew, ey + 0.5); ctx.stroke();
   ctx.restore();
 
-  // 6) 若翻盖尚未翻过 90°（flapProgress <= 0.5），画出真实松绿手工棉纸正盖（带厚纸投影，零绿缝！）
+  // 6) 若翻盖尚未翻过 90°（flapProgress <= 0.5），画出真实手工棉纸正盖
   if (flapProgress <= 0.5) {
     const k = flapProgress * 2;
     const tipY = ey + flapDepth * Math.cos(k * Math.PI * 0.5);
@@ -3176,11 +4103,11 @@ function drawVelvetEnvelope(ctx, cx, cy, ew, eh, flapProgress, waxCrack, envAlph
     ctx.lineTo(cx + ew * 0.058, tipY - flapDepth * 0.085 * (1 - k));
     ctx.quadraticCurveTo(cx, tipY, cx - ew * 0.058, tipY - flapDepth * 0.085 * (1 - k));
     ctx.closePath();
-    ctx.fillStyle = '#214235';
+    ctx.fillStyle = pal.envTopFill;
     ctx.fill();
     ctx.shadowColor = 'transparent';
     ctx.clip();
-    fillPineCotton(ctx, ex, ey, ew, flapDepth + 8, null, false);
+    fillEnvelopeCotton(ctx, ex, ey, ew, flapDepth + 8, null, false);
     const tSh = ctx.createLinearGradient(0, ey, 0, Math.max(ey + 4, tipY));
     tSh.addColorStop(0, 'rgba(255,250,236,0.08)');
     tSh.addColorStop(0.65, 'rgba(0,0,0,0.02)');
@@ -3189,9 +4116,8 @@ function drawVelvetEnvelope(ctx, cx, cy, ew, eh, flapProgress, waxCrack, envAlph
     ctx.fillRect(ex, ey, ew, flapDepth + 8);
     ctx.restore();
 
-    // 顶盖纸边极微弱自然受光棱
     ctx.save();
-    ctx.strokeStyle = 'rgba(220,236,224,0.16)';
+    ctx.strokeStyle = pal.envRimStroke;
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(ex + 1, ey + 1);
@@ -3202,13 +4128,12 @@ function drawVelvetEnvelope(ctx, cx, cy, ew, eh, flapProgress, waxCrack, envAlph
     ctx.restore();
   }
 
-  // 7) 100% 实拍高光深红雪花融蜡火漆印章（wax_seal_real.png，带真实自然锯齿脆裂与接触阴影！）
+  // 7) 100% 实拍高光融蜡火漆印章（红漆 / 鎏金漆 / 翠玉漆，带真实自然锯齿脆裂与接触阴影！）
   if (waxCrack < 1) {
     const sealY = ey + flapDepth * 0.90;
     const sealSz = ew * 0.30;
     const fade = 1 - smoothstep(0.52, 0.98, waxCrack);
     const split = smoothstep(0.18, 0.94, waxCrack) * sealSz * 0.32;
-    // 自然不规则脆裂火漆断口折线（左、右两半严格咬合，绝非笔直切缝）
     const crackPts = [
       [0.02, -0.76], [-0.045, -0.44], [0.052, -0.18],
       [-0.032, 0.03], [0.058, 0.24], [-0.048, 0.48], [0.015, 0.76]
@@ -3222,8 +4147,8 @@ function drawVelvetEnvelope(ctx, cx, cy, ew, eh, flapProgress, waxCrack, envAlph
       ctx.shadowBlur = sealSz * 0.16;
       ctx.shadowOffsetX = sealSz * 0.025;
       ctx.shadowOffsetY = sealSz * 0.055;
-      if (waxSealImg.complete && waxSealImg.naturalWidth > 0) {
-        ctx.drawImage(waxSealImg, -sealSz / 2, -sealSz / 2, sealSz, sealSz);
+      if (imgs.wax.complete && imgs.wax.naturalWidth > 0) {
+        ctx.drawImage(imgs.wax, -sealSz / 2, -sealSz / 2, sealSz, sealSz);
       }
       ctx.restore();
     } else {
@@ -3248,14 +4173,14 @@ function drawVelvetEnvelope(ctx, cx, cy, ew, eh, flapProgress, waxCrack, envAlph
         ctx.shadowBlur = sealSz * 0.15;
         ctx.shadowOffsetX = sealSz * 0.02;
         ctx.shadowOffsetY = sealSz * 0.05;
-        if (waxSealImg.complete && waxSealImg.naturalWidth > 0) {
-          ctx.drawImage(waxSealImg, -sealSz / 2, -sealSz / 2, sealSz, sealSz);
+        if (imgs.wax.complete && imgs.wax.naturalWidth > 0) {
+          ctx.drawImage(imgs.wax, -sealSz / 2, -sealSz / 2, sealSz, sealSz);
         }
         ctx.restore();
       }
     }
 
-    // 拆封瞬间微细金色星尘微光
+    // 拆封瞬间微细星尘微光
     if (waxCrack > 0.08) {
       const spT = (waxCrack - 0.08) / 0.92;
       ctx.save();
@@ -3264,7 +4189,7 @@ function drawVelvetEnvelope(ctx, cx, cy, ew, eh, flapProgress, waxCrack, envAlph
         const px = cx + Math.cos(sp.a) * dist;
         const py = sealY + Math.sin(sp.a) * dist - spT * ew * 0.04;
         const a = (1 - spT) * envAlpha * 0.82;
-        ctx.fillStyle = sp.gold ? `rgba(255,226,158,${a.toFixed(3)})` : `rgba(210,64,58,${a.toFixed(3)})`;
+        ctx.fillStyle = sp.gold ? `rgba(${pal.waxSparkA},${a.toFixed(3)})` : `rgba(${pal.waxSparkB},${a.toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(px, py, sp.sz * ew * 0.76 * (1 - spT * 0.4), 0, Math.PI * 2);
         ctx.fill();
@@ -3436,9 +4361,10 @@ function drawStarfieldConverge(ctx, W, H, tOrTreeT, isPost = false) {
 
 // 主渲染函数：渲染任意时刻 t (0..11.55s) 的写实圣诞棉纸拆信、3D 翻页与「卡片化满天星 -> 汇聚三束巨型粒子」动画
 function renderChristmasIntro(ctx, W, H, t, isRec = false) {
+  const { imgs, pal } = getActiveCardBundle();
   const cx = W * 0.5, cy = H * 0.51;
 
-  // 1) 写实深色冬日亚麻摄影桌台 -> 9.20s起平滑透明，露出底下实时渲染的 3D 极光夜空（绝不切黑屏！）
+  // 1) 写实深色冬日摄影桌台 -> 9.20s起平滑透明，露出底下实时渲染的 3D 极光夜空（绝不切黑屏！）
   const skyReveal = smoothstep(9.20, 10.12, t);
   if (isRec) {
     if (skyReveal > 0.004) {
@@ -3450,16 +4376,16 @@ function renderChristmasIntro(ctx, W, H, t, isRec = false) {
   if (skyReveal < 0.995) {
     ctx.save();
     ctx.globalAlpha = 1 - skyReveal;
-    if (tableLinenImg.complete && tableLinenImg.naturalWidth > 0) {
-      ctx.drawImage(tableLinenImg, 0, 0, W, H);
+    if (imgs.table.complete && imgs.table.naturalWidth > 0) {
+      ctx.drawImage(imgs.table, 0, 0, W, H);
     } else {
-      ctx.fillStyle = '#181414';
+      ctx.fillStyle = pal.tableFallback;
       ctx.fillRect(0, 0, W, H);
     }
     ctx.restore();
   }
 
-  // 2) 克制的远景暖金烛光散景与柔和飘雪（随夜空浮现平滑退隐）
+  // 2) 克制的远景主题色散景与柔和飘雪（随夜空浮现平滑退隐）
   const bgWarm = 1 - skyReveal;
   if (bgWarm > 0.01) {
     ctx.save();
@@ -3469,15 +4395,10 @@ function renderChristmasIntro(ctx, W, H, t, isRec = false) {
       const br = b.r * W * 1.15;
       const pulse = (0.45 + 0.55 * Math.sin(t * 1.2 + b.ph)) * 0.085 * bgWarm;
       const rg = ctx.createRadialGradient(bx, by, 0, bx, by, br);
-      if (b.gold) {
-        rg.addColorStop(0, `rgba(255,216,142,${pulse.toFixed(3)})`);
-        rg.addColorStop(0.55, `rgba(215,145,75,${(pulse * 0.35).toFixed(3)})`);
-        rg.addColorStop(1, 'rgba(215,145,75,0)');
-      } else {
-        rg.addColorStop(0, `rgba(180,70,76,${(pulse * 0.75).toFixed(3)})`);
-        rg.addColorStop(0.55, `rgba(120,38,48,${(pulse * 0.25).toFixed(3)})`);
-        rg.addColorStop(1, 'rgba(120,38,48,0)');
-      }
+      const bRgb = b.gold ? pal.bokehA : pal.bokehB;
+      rg.addColorStop(0, `rgba(${bRgb},${(pulse * (b.gold ? 1 : 0.78)).toFixed(3)})`);
+      rg.addColorStop(0.55, `rgba(${bRgb},${(pulse * 0.30).toFixed(3)})`);
+      rg.addColorStop(1, `rgba(${bRgb},0)`);
       ctx.fillStyle = rg;
       ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.fill();
     }
@@ -3540,7 +4461,7 @@ function renderChristmasIntro(ctx, W, H, t, isRec = false) {
     ctx.shadowBlur = ew * 0.045;
     ctx.shadowOffsetX = ew * 0.008;
     ctx.shadowOffsetY = ew * 0.014;
-    ctx.fillStyle = '#f3eadb';
+    ctx.fillStyle = pal.cardPaperFallback;
     ctx.fillRect(cardLeft, cardTop, cw, ch);
     ctx.restore();
     drawCardCoverFace(ctx, cardLeft, cardTop, cw, ch, -1);
@@ -3568,13 +4489,13 @@ function renderChristmasIntro(ctx, W, H, t, isRec = false) {
     ctx.save();
     ctx.globalAlpha = cardAlpha;
 
-    // 卡片落地阴影（暖象牙纸卡实体投影，与滑出阶段投影无缝衔接）
+    // 卡片落地阴影（实体投影，与滑出阶段投影无缝衔接）
     ctx.save();
     ctx.shadowColor = 'rgba(0,0,0,0.50)';
     ctx.shadowBlur = W * 0.065;
     ctx.shadowOffsetX = W * 0.006;
     ctx.shadowOffsetY = H * 0.014;
-    ctx.fillStyle = '#f3eadb';
+    ctx.fillStyle = pal.cardPaperFallback;
     if (flipAmt > 0.02) {
       const leftExt = flipAmt > 0.5 ? pw * Math.abs(Math.cos(flipAmt * Math.PI)) : 0;
       ctx.fillRect(spineX - leftExt, topY, pw + leftExt, ph);
@@ -3985,13 +4906,14 @@ function drawCleanMerryChristmas(ctx, treeT) {
   ctx.rect(cx - tw * 0.52, cy - fontSize * 0.85, tw * 1.04 * reveal, fontSize * 1.7);
   ctx.clip();
 
+  const stTree = TREE_STYLES[activeTreeStyle] || TREE_STYLES.classic;
   const grad = ctx.createLinearGradient(0, cy - fontSize * 0.5, 0, cy + fontSize * 0.5);
-  grad.addColorStop(0, '#fffdf6');
-  grad.addColorStop(0.42, '#fae0a8');
-  grad.addColorStop(0.78, '#d49a52');
-  grad.addColorStop(1, '#b37432');
+  grad.addColorStop(0, stTree.greetStops[0]);
+  grad.addColorStop(0.42, stTree.greetStops[1]);
+  grad.addColorStop(0.78, stTree.greetStops[2]);
+  grad.addColorStop(1, stTree.greetStops[3]);
   ctx.globalAlpha = alpha;
-  ctx.shadowColor = 'rgba(255,190,110,0.72)';
+  ctx.shadowColor = stTree.greetGlow;
   ctx.shadowBlur = Math.round(recW * 0.022);
   ctx.fillStyle = grad;
   ctx.fillText('Merry Christmas', cx, cy);
@@ -4119,7 +5041,27 @@ function stopCleanRecording(canceled = false) {
 document.getElementById('saveVideoBtn').addEventListener('click', openRecSetupModal);
 document.getElementById('cancelRecBtn').addEventListener('click', () => stopCleanRecording(true));
 
-/* ---------- 按钮事件绑定 ---------- */
+/* ---------- 首页 3 款贺卡 & 3 款圣诞树选择器 + 按钮事件绑定 ---------- */
+document.querySelectorAll('#cardStyleGrid .style-opt').forEach(btn => {
+  btn.addEventListener('click', () => {
+    applyCardStyle(btn.dataset.cardStyle);
+  });
+});
+document.querySelectorAll('#treeStyleGrid .style-opt').forEach(btn => {
+  btn.addEventListener('click', () => {
+    applyTreeStyle(btn.dataset.treeStyle, true);
+  });
+});
+document.getElementById('switchTreeBtn').addEventListener('click', () => {
+  if (isRecording) return;
+  const curIdx = TREE_STYLE_ORDER.indexOf(activeTreeStyle);
+  const nextId = TREE_STYLE_ORDER[(curIdx + 1) % TREE_STYLE_ORDER.length];
+  applyTreeStyle(nextId, false);
+  const st = TREE_STYLES[nextId];
+  SFX.bgSwitch(1);
+  showToast(`${st.icon} 已切换圣诞树：${st.name}（${st.tagline.split(' · ')[0]}）`);
+});
+
 document.getElementById('startFlowBtn').addEventListener('click', () => startIntroSequence(false));
 document.getElementById('skipToTreeBtn').addEventListener('click', () => {
   if (!bgmPlaying) playTrack(currentTrackIdx, true);
@@ -4147,6 +5089,12 @@ addEventListener('keydown', e => {
 
 /* ---------- 解析 URL 分享参数 ---------- */
 const isSharedCard = qs.get('card') === '1';
+if (qs.has('cardStyle') && CARD_STYLES[qs.get('cardStyle')]) {
+  applyCardStyle(qs.get('cardStyle'));
+}
+if (qs.has('treeStyle') && TREE_STYLES[qs.get('treeStyle')]) {
+  applyTreeStyle(qs.get('treeStyle'), !qs.has('bg'));
+}
 if (qs.has('bg')) {
   const bi = parseInt(qs.get('bg'), 10);
   if (!Number.isNaN(bi) && bi >= 0 && bi < BG_THEMES.length) {
@@ -4272,6 +5220,10 @@ function frame() {
     starGroup.visible = sk > 0;
     starGroup.scale.setScalar(Math.max(1e-4, easeOutBack(sk)));
     starGroup.rotation.y = -now * 0.20 + Math.sin(now * 0.75) * 0.42;
+    if (starOrbitalRings.length > 0) {
+      starOrbitalRings[0].rotation.z = now * 0.62;
+      if (starOrbitalRings[1]) starOrbitalRings[1].rotation.z = -now * 0.48;
+    }
     starGlow.material.opacity = sk * (0.42 + 0.12 * Math.sin(now * 2.8));
     starCoreFlare.material.opacity = sk * (0.36 + 0.14 * Math.sin(now * 3.5));
 
